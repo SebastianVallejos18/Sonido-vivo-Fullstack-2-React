@@ -22,15 +22,17 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<HomePage/>} />
-        <Route path="/catalogo" element={<CatalogPage/>} />
+        <Route path="/" element={<RutaProtegida pagina={<HomePage />} />} />
+        <Route path="/catalogo" element={<RutaProtegida pagina={<CatalogPage />} />} />
+
         <Route path="/login" element={<LoginPage/>} />
         <Route path="/register" element={<RegisterPage/>} />
-        <Route path="/contact" element={<ContactPage/>} />
-        <Route path="/carrito" element={<CartPage />} />
+
+        <Route path="/contact" element={<RutaProtegida pagina={<ContactPage />} />} />
+        <Route path="/carrito" element={<RutaProtegida pagina={<CartPage />} />} />
         <Route path="/confirmacion" element={<CheckoutPage />} />
-        <Route path="/producto/:slug" element={<ProductDetailPage />} />
-        <Route path="/ofertas" element={<OffersPage />} />
+        <Route path="/producto/:slug" element={<RutaProtegida pagina={<ProductDetailPage />} />} />
+        <Route path="/ofertas" element={<RutaProtegida pagina={<OffersPage />} />} />
         <Route path="/admin" element={<RutaProtegida roles={["ADMIN"]} pagina={<AdminUsersPage />} />} />
         <Route path="/confirmacion" element={<RutaProtegida roles={["CLIENTE"]} pagina={<CheckoutPage />} />} />
         <Route path="/mis-pedidos" element={<RutaProtegida roles={["CLIENTE"]} pagina={<MyOrdersPage />} />} />
@@ -40,8 +42,8 @@ function App() {
           path="/gestion/productos"
           element={<RutaProtegida roles={["ADMIN", "VENDEDOR"]} pagina={<ProductsAdminPage />} />}
         />
-        <Route path="/sin-permiso" element={<SinPermisoPage />} />
-        <Route path="*" element={<NotFoundPage/>} />
+        <Route path="/sin-permiso" element={<RutaProtegida pagina={<SinPermisoPage />} />} />
+        <Route path="*" element={<RutaProtegida pagina={<NotFoundPage />} />} />
       </Routes>
     </BrowserRouter>
   );
