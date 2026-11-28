@@ -50,3 +50,17 @@ export function agruparPorCategoria(productos) {
 
   return categorias;
 }
+
+// Devuelve null si el producto no trae stock (por ejemplo, los destacados fijos del inicio).
+export function disponibilidad(stock) {
+  if (stock === undefined || stock === null) {
+    return null;
+  }
+  if (stock === 0) {
+    return { texto: "Agotado", clase: "bg-danger" };
+  }
+  if (stock <= 3) {
+    return { texto: `¡Últimas ${stock} unidades!`, clase: "bg-warning text-dark" };
+  }
+  return { texto: `Stock: ${stock} unidades`, clase: "bg-success" };
+}

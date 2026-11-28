@@ -79,4 +79,26 @@ describe('ProductCard', () => {
     render(<ProductCard text="Teclado" price="$200.000" description="Teclado de 61 teclas" />)
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
   })
+
+  it('muestra el stock disponible cuando lo recibe', () => {
+    render(<MemoryRouter><ProductCard text="Guitarra" price="$100" stock={10} showButton={true} /></MemoryRouter>)
+    expect(screen.getByText('Stock: 10 unidades')).toHaveClass('bg-success')
+    expect(screen.getByRole('button', { name: 'Agregar al carrito' })).toBeEnabled()
+  })
+
+  it('avisa las últimas unidades cuando quedan 3 o menos', () => {
+    render(<MemoryRouter><ProductCard text="Guitarra" price="$100" stock={2} /></MemoryRouter>)
+    expect(screen.getByText('¡Últimas 2 unidades!')).toHaveClass('bg-warning')
+  })
+
+  it('si está agotado lo indica y deshabilita el botón', () => {
+    render(<MemoryRouter><ProductCard text="Guitarra" price="$100" stock={0} showButton={true} /></MemoryRouter>)
+    expect(screen.getByText('Agotado', { selector: 'span' })).toHaveClass('bg-danger')
+    expect(screen.getByRole('button', { name: 'Agotado' })).toBeDisabled()
+  })
+
+  it('no muestra stock si el producto no lo trae', () => {
+    render(<MemoryRouter><ProductCard text="Guitarra" price="$100" /></MemoryRouter>)
+    expect(screen.queryByText(/Stock:|Agotado|Últimas/)).not.toBeInTheDocument()
+  })
 })

@@ -87,4 +87,14 @@ describe('ProductDetail', () => {
 
     expect(screen.getByText('¡Producto agregado!')).toBeInTheDocument()
   })
+
+  it('muestra el stock disponible del producto', () => {
+    render(<MemoryRouter><ProductDetail product={{ ...producto, stock: 7 }} /></MemoryRouter>)
+    expect(screen.getByText('Stock: 7 unidades')).toBeInTheDocument()
+  })
+
+  it('si está agotado deshabilita Agregar al carrito', () => {
+    render(<MemoryRouter><ProductDetail product={{ ...producto, stock: 0 }} /></MemoryRouter>)
+    expect(screen.getByRole('button', { name: 'Agotado' })).toBeDisabled()
+  })
 })

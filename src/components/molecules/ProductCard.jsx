@@ -3,9 +3,12 @@ import { Link } from "react-router-dom";
 import Image from "../atoms/Image";
 import Title from "../atoms/Title";
 import "./ProductCard.css";
+import { disponibilidad } from "../../utils/productos";
 
 function ProductCard(props) {
     const [agregado, setAgregado] = useState(false);
+    const estadoStock = disponibilidad(props.stock);
+    const agotado = props.stock === 0;
 
     function handleAgregar() {
         setAgregado(true);
@@ -27,6 +30,11 @@ function ProductCard(props) {
                 </p>
             ) : null}
 
+            {estadoStock ? (
+                <p className="mb-2">
+                    <span className={"badge " + estadoStock.clase}>{estadoStock.texto}</span>
+                </p>
+            ) : null}
             <p className="product-description">{props.description}</p>
 
             {props.detailTo ? (
@@ -45,8 +53,9 @@ function ProductCard(props) {
                         type="button"
                         className="btn btn-primary btn-sm"
                         onClick={handleAgregar}
+                        disabled={agotado}
                     >
-                        Agregar al carrito
+                        {agotado ? "Agotado" : "Agregar al carrito"}
                     </button>
                     {agregado ? (
                         <span className="d-block small text-success mt-1">

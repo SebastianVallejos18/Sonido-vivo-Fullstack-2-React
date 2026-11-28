@@ -22,6 +22,7 @@ function ProductSection(props) {
               oldPrice={producto.precioOriginal}
               discount={producto.descuento}
               description={producto.descripcion}
+              stock={producto.stock}              
               detailTo={"/producto/" + crearSlug(producto.nombre)}
               showButton={true}
               onAdd={() => handleAdd(producto)}

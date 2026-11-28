@@ -3,9 +3,12 @@ import { Link } from "react-router-dom";
 import Image from "../atoms/Image";
 import Title from "../atoms/Title";
 import Button from "../atoms/Button";
+import { disponibilidad } from "../../utils/productos";
 
 function ProductDetail(props) {
   const [agregado, setAgregado] = useState(false);
+  const estadoStock = disponibilidad(props.product.stock);
+  const agotado = props.product.stock === 0;
 
   function handleAgregar() {
     setAgregado(true);
@@ -41,9 +44,20 @@ function ProductDetail(props) {
             </p>
           ) : null}
 
+          {estadoStock ? (
+            <p className="mb-3">
+              <span className={"badge fs-6 " + estadoStock.clase}>{estadoStock.texto}</span>
+            </p>
+          ) : null}
+
           <p className="mb-4">{props.product.descripcion}</p>
 
-          <Button variant="primary" text="Agregar al carrito" onClick={handleAgregar} />
+          <Button
+            variant="primary"
+            text={agotado ? "Agotado" : "Agregar al carrito"}
+            onClick={handleAgregar}
+            disabled={agotado}
+          />
           {agregado ? (
             <p className="text-success mt-2 mb-0">¡Producto agregado!</p>
           ) : null}

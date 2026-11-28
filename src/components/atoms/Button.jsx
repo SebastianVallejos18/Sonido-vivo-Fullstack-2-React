@@ -7,6 +7,7 @@ function Button(props) {
       type={tipo} 
       className={`btn btn-${variante}`} 
       onClick={props.onClick}
+      disabled={props.disabled}
     >
       {props.text}
     </button>

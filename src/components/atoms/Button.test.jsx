@@ -31,4 +31,10 @@ describe('Button', () => {
 
     expect(fakeClick).toHaveBeenCalledTimes(1)
   })
+
+  it('se deshabilita cuando recibe disabled', () => {
+    render(<Button text="Agotado" disabled={true} />)
+    expect(screen.getByRole('button', { name: 'Agotado' })).toBeDisabled()
+  })
 })
+

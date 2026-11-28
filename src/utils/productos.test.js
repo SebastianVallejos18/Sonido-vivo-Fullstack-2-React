@@ -1,4 +1,4 @@
-import { crearSlug, buscarProducto, agruparPorCategoria } from './productos'
+import { crearSlug, buscarProducto, agruparPorCategoria, disponibilidad } from './productos'
 
 const categorias = [
   {
@@ -87,5 +87,17 @@ describe('agruparPorCategoria', () => {
   it('ignora los productos sin categoría', () => {
     const nombres = agruparPorCategoria(desdeApi).flatMap((c) => c.productos.map((p) => p.nombre))
     expect(nombres).not.toContain('Sin categoría')
+  })
+})
+
+describe('disponibilidad', () => {
+  it('devuelve null si no hay dato de stock', () => {
+    expect(disponibilidad(undefined)).toBeNull()
+  })
+
+  it('distingue agotado, últimas unidades y stock normal', () => {
+    expect(disponibilidad(0)).toEqual({ texto: 'Agotado', clase: 'bg-danger' })
+    expect(disponibilidad(3).texto).toBe('¡Últimas 3 unidades!')
+    expect(disponibilidad(4)).toEqual({ texto: 'Stock: 4 unidades', clase: 'bg-success' })
   })
 })
