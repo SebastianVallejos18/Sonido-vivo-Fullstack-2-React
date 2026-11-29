@@ -4,9 +4,16 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-server: {
+  server: {
     host: true,
     port: 5173,
+    // Las llamadas a /api se reenvían al backend que corre en la misma máquina
+    proxy: { '/api': 'http://localhost:8080' },
+  },
+  preview: {
+    host: true,
+    port: 5173,
+    proxy: { '/api': 'http://localhost:8080' },
   },
   test: {
     environment: 'jsdom',
