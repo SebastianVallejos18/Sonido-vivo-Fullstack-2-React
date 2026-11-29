@@ -4,9 +4,15 @@ import { MemoryRouter } from 'react-router-dom'
 import CheckoutPage from './CheckoutPage'
 import { agregarProducto, obtenerCarrito } from '../services/carritoService'
 import { crearPedido } from '../services/pedidosService'
+import { obtenerUbicaciones } from '../services/ubicacionesService'
 
 // El pedido se crea en la API: aquí se reemplaza por una función falsa
 vi.mock('../services/pedidosService', () => ({ crearPedido: vi.fn() }))
+vi.mock('../services/ubicacionesService', () => ({ obtenerUbicaciones: vi.fn() }))
+
+const ubicaciones = [
+  { id: 1, tipo: 'TIENDA', nombre: 'Sonido Vivo - Tienda', direccion: 'Av. Valparaíso 650', horario: 'Lun a Sáb', latitud: -33.0245, longitud: -71.555 },
+]
 
 const guitarra = {
   id: 5,
@@ -37,6 +43,7 @@ describe('CheckoutPage', () => {
     localStorage.clear()
     vi.clearAllMocks()
     guardarSesionCliente()
+    obtenerUbicaciones.mockResolvedValue(ubicaciones)
   })
 
   it('avisa que no hay productos si el carrito está vacío', () => {
@@ -108,6 +115,7 @@ describe('CheckoutPage', () => {
 
     await user.type(screen.getByLabelText('Número de teléfono'), '+56912345678')
     await user.click(screen.getByLabelText(/Retiro en tienda/))
+    await user.click(screen.getByRole('radio', { name: 'Sonido Vivo - Tienda' }))
     await user.click(screen.getByRole('button', { name: 'Confirmar pedido' }))
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Stock insuficiente')

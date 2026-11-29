@@ -4,6 +4,8 @@ import HomePageTemplate from "../components/templates/HomePageTemplate";
 import { obtenerPedido } from "../services/pedidosService";
 import { obtenerMensajeError } from "../services/authService";
 import { formatearPrecio } from "../utils/precios";
+import { urlComoLlegar } from "../utils/ubicaciones";
+import MapaTienda from "../components/organisms/MapaTienda";
 
 // Detalle de un pedido. Si un cliente abre uno ajeno, la API responde 403.
 function OrderDetailPage() {
@@ -32,6 +34,23 @@ function OrderDetailPage() {
           {pedido.metodo === "despacho" ? "Despacho a: " + pedido.direccion : "Retiro en tienda"}
         </p>
         <p className="mb-3">Estado: {pedido.estado}</p>
+
+        {pedido.retiro ? (
+          <div className="mb-3">
+            <p className="mb-1">
+              Retira en: <strong>{pedido.retiro.nombre}</strong>, {pedido.retiro.direccion}
+            </p>
+            <a
+              href={urlComoLlegar(pedido.retiro)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline-primary btn-sm mb-2"
+            >
+              Cómo llegar
+            </a>
+            <MapaTienda ubicaciones={[pedido.retiro]} altura="260px" />
+          </div>
+        ) : null}
 
         <ul className="list-group mb-3">
           {pedido.items.map((item) => (

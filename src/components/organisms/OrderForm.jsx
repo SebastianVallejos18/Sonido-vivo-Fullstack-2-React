@@ -3,8 +3,11 @@ import { Form } from "react-bootstrap";
 import FormField from "../molecules/FormField";
 import Button from "../atoms/Button";
 import { validarPedido } from "../../utils/validaciones";
+import MapaTienda from "./MapaTienda";
 
 function OrderForm(props) {
+  const ubicaciones = props.ubicaciones || [];
+
   // Si hay sesión, nombre y correo vienen llenos con los datos de la cuenta
   const [formData, setFormData] = useState({
     nombre: props.nombre || "",
@@ -12,6 +15,7 @@ function OrderForm(props) {
     telefono: "",
     metodo: "despacho",
     direccion: "",
+    ubicacionRetiro: "", // id de la ubicación elegida, como texto (valor del radio)
   });
 
   const [errors, setErrors] = useState({});
@@ -35,6 +39,11 @@ function OrderForm(props) {
       props.onSubmit(formData);
     }
   }
+
+  // La ubicación elegida se marca en el mapa
+  const ubicacionElegida = ubicaciones.find(
+    (ubicacion) => String(ubicacion.id) === formData.ubicacionRetiro
+  );
 
   return (
     <div className="card shadow-sm p-4">
@@ -121,6 +130,47 @@ function OrderForm(props) {
             error={errors.direccion}
             isVerified={enviado && !errors.direccion}
           />
+        ) : null}
+
+        {formData.metodo === "retiro" ? (
+          <fieldset className="mb-3">
+            <legend className="form-label fs-6">¿Dónde retiras tu pedido?</legend>
+
+            {ubicaciones.length === 0 ? (
+              <p className="text-muted small">No hay puntos de retiro disponibles en este momento.</p>
+            ) : null}
+
+            {ubicaciones.map((ubicacion) => (
+              <div className="form-check mb-1" key={ubicacion.id}>
+                <input
+                  className="form-check-input"
+                  type="radio"
+                  id={"retiro-" + ubicacion.id}
+                  name="ubicacionRetiro"
+                  value={String(ubicacion.id)}
+                  checked={formData.ubicacionRetiro === String(ubicacion.id)}
+                  onChange={handleChange}
+                />
+                <label className="form-check-label" htmlFor={"retiro-" + ubicacion.id}>
+                  {ubicacion.nombre}
+                </label>
+                <div className="small text-muted">
+                  {ubicacion.direccion}
+                  {ubicacion.horario ? " · " + ubicacion.horario : ""}
+                </div>
+              </div>
+            ))}
+
+            {errors.ubicacionRetiro ? (
+              <div className="invalid-feedback d-block">{errors.ubicacionRetiro}</div>
+            ) : null}
+
+            {ubicaciones.length > 0 ? (
+              <div className="mt-3">
+                <MapaTienda ubicaciones={ubicaciones} seleccion={ubicacionElegida} altura="280px" />
+              </div>
+            ) : null}
+          </fieldset>
         ) : null}
 
         <div className="d-grid">

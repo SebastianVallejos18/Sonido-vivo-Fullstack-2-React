@@ -44,6 +44,15 @@ describe('OrderSuccess', () => {
     expect(screen.queryByText(/Despacho a:/)).not.toBeInTheDocument()
   })
 
+  it('indica dónde retirar cuando el pedido trae la ubicación', () => {
+    renderSuccess({
+      ...pedido, metodo: 'retiro', direccion: '',
+      retiro: { id: 2, nombre: 'Punto Reñaca', direccion: 'Av. Borgoño 14800' },
+    })
+
+    expect(screen.getByText('Retiro en: Punto Reñaca (Av. Borgoño 14800)')).toBeInTheDocument()
+  })
+
   it('tiene un enlace para volver al inicio', () => {
     renderSuccess(pedido)
     expect(screen.getByRole('link', { name: 'Volver al inicio' })).toHaveAttribute('href', '/')

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import HomePageTemplate from "../components/templates/HomePageTemplate";
 import { obtenerCarrito, vaciarCarrito } from "../services/carritoService";
@@ -8,12 +8,22 @@ import OrderForm from "../components/organisms/OrderForm";
 import OrderSuccess from "../components/molecules/OrderSuccess";
 import OrderSummary from "../components/molecules/OrderSummary";
 import { obtenerSesion, obtenerMensajeError } from "../services/authService";
+import { obtenerUbicaciones } from "../services/ubicacionesService";
 
 function CheckoutPage() {
   const [items] = useState(obtenerCarrito);
   const [pedido, setPedido] = useState(null);
   const [error, setError] = useState("");
+  const [ubicaciones, setUbicaciones] = useState([]);
   const sesion = obtenerSesion();
+
+  // Tienda y puntos de retiro para la opción "Retiro en tienda".
+  // Si fallan, igual se puede comprar con despacho.
+  useEffect(() => {
+    obtenerUbicaciones()
+      .then((lista) => setUbicaciones(lista))
+      .catch(() => setUbicaciones([]));
+  }, []);
 
   // El pedido se crea en la API; si falla (ej: sin stock), el carrito no se toca
   async function handleSubmit(datos) {
@@ -53,6 +63,7 @@ function CheckoutPage() {
           <div className="col-12 col-lg-7">
             <OrderForm
               onSubmit={handleSubmit}
+              ubicaciones={ubicaciones}
               nombre={sesion ? sesion.usuario.nombre : ""}
               correo={sesion ? sesion.usuario.email : ""}
             />

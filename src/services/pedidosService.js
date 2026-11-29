@@ -15,6 +15,17 @@ function desdeApi(pedido) {
     estado: textoEstado(pedido.estado), // texto para mostrar
     total: pedido.total,
     items: pedido.items || [],
+    // Solo los pedidos con retiro traen la ubicación (misma forma que usa el mapa)
+    retiro: pedido.ubicacion_retiro_id
+      ? {
+          id: pedido.ubicacion_retiro_id,
+          tipo: pedido.retiro_tipo,
+          nombre: pedido.retiro_nombre,
+          direccion: pedido.retiro_direccion,
+          latitud: pedido.retiro_latitud,
+          longitud: pedido.retiro_longitud,
+        }
+      : null,
   };
 }
 
@@ -27,6 +38,8 @@ export async function crearPedido(datos, carrito) {
   };
   if (datos.metodo === "despacho") {
     cuerpo.direccion = datos.direccion.trim();
+  } else {
+    cuerpo.ubicacion_retiro_id = Number(datos.ubicacionRetiro);
   }
   const respuesta = await api.post("/pedidos", cuerpo);
   return desdeApi(respuesta.data);

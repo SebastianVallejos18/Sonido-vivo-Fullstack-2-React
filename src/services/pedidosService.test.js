@@ -32,16 +32,25 @@ describe('pedidosService (API con Axios)', () => {
     expect(pedido).toMatchObject({ id: 7, metodo: 'despacho', estado: 'En preparación', codigoEstado: 'EN_PREPARACION', total: 259980 })
   })
 
-  it('crearPedido no envía dirección si es retiro', async () => {
-    api.post.mockResolvedValue({ data: { ...pedidoApi, metodo: 'RETIRO', direccion: null } })
+  it('crearPedido con retiro envía el punto elegido y no la dirección', async () => {
+    api.post.mockResolvedValue({
+      data: {
+        ...pedidoApi, metodo: 'RETIRO', direccion: null, ubicacion_retiro_id: 2, retiro_tipo: 'RETIRO',
+        retiro_nombre: 'Punto Reñaca', retiro_direccion: 'Av. Borgoño 14800', retiro_latitud: -32.975, retiro_longitud: -71.54,
+      },
+    })
 
     const pedido = await crearPedido(
-      { telefono: '+56912345678', metodo: 'retiro', direccion: '' },
+      { telefono: '+56912345678', metodo: 'retiro', direccion: '', ubicacionRetiro: '2' },
       [{ id: 5, cantidad: 1 }]
     )
 
     expect(api.post.mock.calls[0][1]).not.toHaveProperty('direccion')
+    expect(api.post.mock.calls[0][1].ubicacion_retiro_id).toBe(2)
     expect(pedido.direccion).toBe('')
+    expect(pedido.retiro).toEqual({
+      id: 2, tipo: 'RETIRO', nombre: 'Punto Reñaca', direccion: 'Av. Borgoño 14800', latitud: -32.975, longitud: -71.54,
+    })
   })
 
   it('crearPedido no llama a la API si el carrito tiene productos sin id', async () => {

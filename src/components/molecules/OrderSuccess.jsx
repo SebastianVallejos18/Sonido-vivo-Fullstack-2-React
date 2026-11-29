@@ -1,6 +1,11 @@
 import { Link } from "react-router-dom";
 import { formatearPrecio } from "../../utils/precios";
 
+// Los pedidos antiguos con retiro no tienen ubicación guardada
+function textoRetiro(retiro) {
+  return retiro ? "Retiro en: " + retiro.nombre + " (" + retiro.direccion + ")" : "Retiro en tienda";
+}
+
 function OrderSuccess(props) {
   const esDespacho = props.pedido.metodo === "despacho";
 
@@ -15,7 +20,7 @@ function OrderSuccess(props) {
             <p className="mb-1">
               {esDespacho
                 ? "Despacho a: " + props.pedido.direccion
-                : "Retiro en tienda"}
+                : textoRetiro(props.pedido.retiro)}
             </p>
             <p className="h5 my-3">Total: {formatearPrecio(props.pedido.total)}</p>
             <Link to="/" className="btn btn-primary">
