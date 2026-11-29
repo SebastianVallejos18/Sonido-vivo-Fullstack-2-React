@@ -1,11 +1,12 @@
 
-import { validarPedido, validarUsuario, validarProducto } from './validaciones'
+import { validarPedido, validarUsuario, validarProducto, validarUbicacion } from './validaciones'
 const datosValidos = {
   nombre: 'Juan Pérez',
   correo: 'juan@correo.com',
   telefono: '+56912345678',
   metodo: 'retiro',
   direccion: '',
+  ubicacionRetiro: '2',
 }
 
 describe('validarPedido', () => {
@@ -49,6 +50,11 @@ describe('validarPedido', () => {
   it('rechaza una dirección demasiado corta en despacho', () => {
     const errores = validarPedido({ ...datosValidos, metodo: 'despacho', direccion: 'Av' })
     expect(errores.direccion).toBeDefined()
+  })
+
+  it('exige elegir dónde retirar si el método es retiro', () => {
+    const errores = validarPedido({ ...datosValidos, ubicacionRetiro: '' })
+    expect(errores.ubicacionRetiro).toBe('Elige dónde quieres retirar tu pedido.')
   })
 
   it('no exige dirección si el método es retiro', () => {
@@ -134,4 +140,28 @@ describe('validarProducto', () => {
     expect(validarProducto({ ...valido, categoria: '' }, categorias).categoria).toBe('Selecciona una categoría.')
   })
 })
+})
+
+describe('validarUbicacion', () => {
+  const valida = {
+    nombre: 'Punto Quilpué', direccion: 'Av. Los Carrera 800', horario: '', latitud: -33.04, longitud: -71.44,
+  }
+
+  it('acepta una ubicación con marcador', () => {
+    expect(validarUbicacion(valida)).toEqual({})
+  })
+
+  it('valida el largo del nombre y de la dirección', () => {
+    const errores = validarUbicacion({ ...valida, nombre: 'ab', direccion: 'x' })
+    expect(errores.nombre).toBe('El nombre debe tener entre 3 y 100 caracteres.')
+    expect(errores.direccion).toBe('La dirección debe tener entre 5 y 200 caracteres.')
+  })
+
+  it('limita el horario a 100 caracteres', () => {
+    expect(validarUbicacion({ ...valida, horario: 'a'.repeat(101) }).horario).toBe('El horario puede tener hasta 100 caracteres.')
+  })
+
+  it('exige haber hecho clic en el mapa', () => {
+    expect(validarUbicacion({ ...valida, latitud: undefined }).coordenadas).toBe('Haz clic en el mapa para ubicar el marcador.')
+  })
 })

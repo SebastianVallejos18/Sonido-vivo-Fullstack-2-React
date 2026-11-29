@@ -22,6 +22,17 @@ describe("Header según la sesión", () => {
     expect(screen.getByRole("link", { name: "Administración" })).toHaveAttribute("href", "/admin");
   });
 
+  it("muestra Ubicaciones solo al ADMIN", () => {
+    guardarSesion("ADMIN");
+    const { unmount } = renderHeader();
+    expect(screen.getByRole("link", { name: "Ubicaciones" })).toHaveAttribute("href", "/gestion/ubicaciones");
+    unmount();
+
+    guardarSesion("VENDEDOR");
+    renderHeader();
+    expect(screen.queryByRole("link", { name: "Ubicaciones" })).not.toBeInTheDocument();
+  });
+
   it.each(["CLIENTE", "VENDEDOR"])("no muestra Administración a un %s", (rol) => {
     guardarSesion(rol);
     renderHeader();

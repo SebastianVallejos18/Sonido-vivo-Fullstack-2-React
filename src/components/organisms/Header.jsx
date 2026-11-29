@@ -99,6 +99,12 @@ function Header() {
           ) : null}
 
           {tieneRol(sesion, "ADMIN") ? (
+            <Nav.Link as={NavLink} to="/gestion/ubicaciones">
+              Ubicaciones
+            </Nav.Link>
+          ) : null}          
+
+          {tieneRol(sesion, "ADMIN") ? (
             <Nav.Link as={NavLink} to="/admin">Administración</Nav.Link>
           ) : null}
           {sesion ? (

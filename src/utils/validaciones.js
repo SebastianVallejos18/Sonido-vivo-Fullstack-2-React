@@ -23,6 +23,10 @@ export function validarPedido(datos) {
     errores.direccion = "Ingresa una dirección de despacho (mínimo 5 caracteres).";
   }
 
+  if (datos.metodo === "retiro" && !datos.ubicacionRetiro) {
+    errores.ubicacionRetiro = "Elige dónde quieres retirar tu pedido.";
+  }
+
   return errores;
 }
 
@@ -49,8 +53,6 @@ export function validarUsuario(datos) {
   return errores;
 }
 
-
-
 export function validarProducto(datos, categorias) {
   const errores = {};
   const nombre = datos.nombre.trim();
@@ -74,6 +76,31 @@ export function validarProducto(datos, categorias) {
 
   if (!categorias.includes(datos.categoria)) {
     errores.categoria = "Selecciona una categoría.";
+  }
+
+  return errores;
+}
+
+// latitud y longitud vienen del clic en el mapa (números), no de un input
+export function validarUbicacion(datos) {
+  const errores = {};
+  const nombre = datos.nombre.trim();
+  const direccion = datos.direccion.trim();
+
+  if (nombre.length < 3 || nombre.length > 100) {
+    errores.nombre = "El nombre debe tener entre 3 y 100 caracteres.";
+  }
+
+  if (direccion.length < 5 || direccion.length > 200) {
+    errores.direccion = "La dirección debe tener entre 5 y 200 caracteres.";
+  }
+
+  if (datos.horario.trim().length > 100) {
+    errores.horario = "El horario puede tener hasta 100 caracteres.";
+  }
+
+  if (typeof datos.latitud !== "number" || typeof datos.longitud !== "number") {
+    errores.coordenadas = "Haz clic en el mapa para ubicar el marcador.";
   }
 
   return errores;
