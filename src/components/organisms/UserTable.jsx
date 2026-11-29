@@ -1,3 +1,5 @@
+import RolBadge from "../atoms/RolBadge";
+
 function UserTable(props) {
   if (props.users.length === 0) {
     return <p className="text-muted">No hay usuarios registrados.</p>;
@@ -20,7 +22,9 @@ function UserTable(props) {
             <tr key={usuario.id}>
               <td>{usuario.nombre}</td>
               <td>{usuario.correo}</td>
-              <td>{usuario.rol}</td>
+              <td>
+                <RolBadge rol={usuario.rol} />
+              </td>
               <td>
                 <span
                   className={usuario.activo ? "badge bg-success" : "badge bg-secondary"}

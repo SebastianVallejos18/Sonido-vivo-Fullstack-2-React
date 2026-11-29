@@ -26,8 +26,8 @@ describe('UserTable', () => {
 
     expect(screen.getByText('Dueño Sonido Vivo')).toBeInTheDocument()
     expect(screen.getByText('dueno@sonidovivo.cl')).toBeInTheDocument()
-    expect(screen.getByText('Administrador')).toBeInTheDocument()
-    expect(screen.getByText('Vendedor')).toBeInTheDocument()
+    expect(screen.getByText('Admin')).toHaveStyle({ backgroundColor: '#a15dc9' })
+    expect(screen.getByText('Vendedor')).toHaveStyle({ backgroundColor: '#f04c0b' })
   })
 
   it('muestra el estado Activo o Inactivo de cada usuario', () => {

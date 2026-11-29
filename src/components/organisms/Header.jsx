@@ -1,9 +1,14 @@
 import { useState, useEffect } from "react";
-import { Navbar, Nav, Container } from "react-bootstrap";
+import { Navbar, Nav, NavDropdown, Container } from "react-bootstrap";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { contarProductos } from "../../services/carritoService";
+import RolBadge from "../atoms/RolBadge";
 import { obtenerSesion, cerrarSesion, tieneRol, EVENTO_SESION } from "../../services/authService";
 
+// "Admin Sonido Vivo" -> "Admin": el saludo ocupa menos espacio en el menú
+function primerNombre(nombre) {
+  return nombre.trim().split(" ")[0];
+}
 
 function Header() {
   const [cantidad, setCantidad] = useState(contarProductos);
@@ -42,16 +47,24 @@ function Header() {
   }
 
   return (
-    <Navbar expand="md" bg="dark" variant="dark">
+    <Navbar expand="xl" bg="dark" variant="dark">
       <Container>
-        <Navbar.Brand as={Link} to="/" className="fs-2 fw-bold">
-          Sonido Vivo
-        </Navbar.Brand>
+        <div className="d-flex align-items-center">
+          {tieneRol(sesion, "ADMIN", "VENDEDOR") ? <RolBadge rol={sesion.usuario.rol} elevado={true} /> : null}
+          <Navbar.Brand as={Link} to="/" className="fs-2 fw-bold">
+            Sonido Vivo
+          </Navbar.Brand>
+          {sesion ? (
+            <Navbar.Text className="small text-nowrap d-none d-sm-inline me-3">
+              Hola, {primerNombre(sesion.usuario.nombre)}
+            </Navbar.Text>
+          ) : null}
+        </div>
 
         <Navbar.Toggle aria-controls="menu-principal" />
 
         <Navbar.Collapse id="menu-principal">
-          <Nav className="ms-auto">
+          <Nav className="ms-auto align-items-xl-center">
             <Nav.Link as={NavLink} to="/" end>
               Inicio
             </Nav.Link>
@@ -98,29 +111,24 @@ function Header() {
             </Nav.Link>
           ) : null}
 
-          {tieneRol(sesion, "ADMIN") ? (
-            <Nav.Link as={NavLink} to="/gestion/ubicaciones">
-              Ubicaciones
-            </Nav.Link>
-          ) : null}   
-
-          {tieneRol(sesion, "ADMIN") ? (
-              <Nav.Link as={NavLink} to="/reportes/ventas">
-                Ventas
-              </Nav.Link>
-            ) : null}       
-
-          {tieneRol(sesion, "ADMIN") ? (
-            <Nav.Link as={NavLink} to="/admin">Administración</Nav.Link>
-          ) : null}
-          {sesion ? (
-            <>
-              <Navbar.Text className="ms-md-3">Hola, {sesion.usuario.nombre}</Navbar.Text>
-              <Nav.Link as="button" type="button" onClick={handleCerrarSesion}>
+            {tieneRol(sesion, "ADMIN") ? (
+              <NavDropdown title="Administración" id="menu-administracion" menuVariant="dark">
+                <NavDropdown.Item as={NavLink} to="/admin">
+                  Usuarios
+                </NavDropdown.Item>
+                <NavDropdown.Item as={NavLink} to="/gestion/ubicaciones">
+                  Ubicaciones
+                </NavDropdown.Item>
+                <NavDropdown.Item as={NavLink} to="/reportes/ventas">
+                  Resumen de ventas
+                </NavDropdown.Item>
+              </NavDropdown>
+            ) : null}
+            {sesion ? (
+              <Nav.Link as="button" type="button" className="text-nowrap" onClick={handleCerrarSesion}>
                 Cerrar sesión
               </Nav.Link>
-            </>
-          ) : (
+            ) : (
             <Nav.Link as={NavLink} to="/login">Iniciar sesión</Nav.Link>
           )}
           </Nav>

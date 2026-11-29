@@ -16,38 +16,39 @@ function guardarSesion(rol, nombre = "Usuario Prueba", segundosDeVida = 3600) {
 }
 
 describe("Header según la sesión", () => {
-  it("muestra Administración solo al ADMIN", () => {
-    guardarSesion("ADMIN", "Dueño");
-    renderHeader();
-    expect(screen.getByRole("link", { name: "Administración" })).toHaveAttribute("href", "/admin");
-  });
-
-  it("muestra Ventas solo al ADMIN", () => {
-    guardarSesion("ADMIN");
+  it("muestra la etiqueta del rol al personal, pero no al cliente", () => {
+    guardarSesion("VENDEDOR");
     const { unmount } = renderHeader();
-    expect(screen.getByRole("link", { name: "Ventas" })).toHaveAttribute("href", "/reportes/ventas");
+    expect(screen.getByText("Vendedor")).toBeInTheDocument();
     unmount();
 
-    guardarSesion("VENDEDOR");
+    guardarSesion("CLIENTE");
     renderHeader();
-    expect(screen.queryByRole("link", { name: "Ventas" })).not.toBeInTheDocument();
-  });
+    expect(screen.queryByText("Vendedor")).not.toBeInTheDocument();
+    expect(screen.queryByText("Admin")).not.toBeInTheDocument();
+  });  
 
-  it("muestra Ubicaciones solo al ADMIN", () => {
-    guardarSesion("ADMIN");
-    const { unmount } = renderHeader();
+  it("al ADMIN le muestra el menú Administración con Usuarios, Ubicaciones y Resumen de ventas", async () => {
+    guardarSesion("ADMIN", "Dueño Tienda");
+    renderHeader();
+
+    await userEvent.click(screen.getByRole("button", { name: "Administración" }));
+
+    expect(screen.getByRole("link", { name: "Usuarios" })).toHaveAttribute("href", "/admin");
     expect(screen.getByRole("link", { name: "Ubicaciones" })).toHaveAttribute("href", "/gestion/ubicaciones");
-    unmount();
+    expect(screen.getByRole("link", { name: "Resumen de ventas" })).toHaveAttribute("href", "/reportes/ventas");
+  });
 
-    guardarSesion("VENDEDOR");
+  it("saluda con el primer nombre junto al título", () => {
+    guardarSesion("ADMIN", "Dueño Tienda");
     renderHeader();
-    expect(screen.queryByRole("link", { name: "Ubicaciones" })).not.toBeInTheDocument();
+    expect(screen.getByText("Hola, Dueño")).toBeInTheDocument();
   });
 
   it.each(["CLIENTE", "VENDEDOR"])("no muestra Administración a un %s", (rol) => {
     guardarSesion(rol);
     renderHeader();
-    expect(screen.queryByRole("link", { name: "Administración" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Administración" })).not.toBeInTheDocument();
   });
 
   it("cerrar sesión vuelve a mostrar Iniciar sesión", async () => {
@@ -60,7 +61,7 @@ describe("Header según la sesión", () => {
   it("sin sesión muestra Iniciar sesión y no muestra Administración", () => {
     renderHeader();
     expect(screen.getByRole("link", { name: "Iniciar sesión" })).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Administración" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Administración" })).not.toBeInTheDocument();
   });
 
   it("se actualiza al iniciar sesión sin recargar la página", () => {
@@ -69,6 +70,6 @@ describe("Header según la sesión", () => {
       guardarSesion("ADMIN");
       window.dispatchEvent(new Event(EVENTO_SESION));
     });
-    expect(screen.getByRole("link", { name: "Administración" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Administración" })).toBeInTheDocument();
   });
 });
