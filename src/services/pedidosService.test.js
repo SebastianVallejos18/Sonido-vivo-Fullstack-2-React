@@ -1,5 +1,5 @@
 import { api } from './api'
-import { crearPedido, obtenerPedidos, obtenerPedido, cambiarEstado } from './pedidosService'
+import { crearPedido, obtenerPedidos, obtenerPedido, cambiarEstado, obtenerResumenVentas } from './pedidosService'
 
 vi.mock('./api', () => ({ api: { get: vi.fn(), post: vi.fn(), patch: vi.fn() } }))
 
@@ -86,4 +86,16 @@ describe('pedidosService (API con Axios)', () => {
     expect(api.patch).toHaveBeenCalledWith('/pedidos/7/estado', { estado: 'DESPACHADO' })
     expect(pedido.estado).toBe('Despachado')
   })
+
+  it('obtenerResumenVentas pide GET /pedidos/resumen con el período', async () => {
+    api.get.mockResolvedValue({ data: { totales: { pedidos: 1 } } })
+
+    const resumen = await obtenerResumenVentas({ desde: '2026-11-01', hasta: '2026-11-30', agrupar: 'mes' })
+
+    expect(api.get).toHaveBeenCalledWith('/pedidos/resumen', {
+      params: { desde: '2026-11-01', hasta: '2026-11-30', agrupar: 'mes' },
+    })
+    expect(resumen.totales.pedidos).toBe(1)
+  })
 })
+

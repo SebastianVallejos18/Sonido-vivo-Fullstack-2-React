@@ -1,5 +1,5 @@
 
-import { validarPedido, validarUsuario, validarProducto, validarUbicacion } from './validaciones'
+import { validarPedido, validarUsuario, validarProducto, validarUbicacion, validarFiltroVentas } from './validaciones'
 const datosValidos = {
   nombre: 'Juan Pérez',
   correo: 'juan@correo.com',
@@ -163,5 +163,22 @@ describe('validarUbicacion', () => {
 
   it('exige haber hecho clic en el mapa', () => {
     expect(validarUbicacion({ ...valida, latitud: undefined }).coordenadas).toBe('Haz clic en el mapa para ubicar el marcador.')
+  })
+})
+
+describe('validarFiltroVentas', () => {
+  it('acepta un rango válido', () => {
+    expect(validarFiltroVentas({ desde: '2026-11-01', hasta: '2026-11-30' })).toEqual({})
+  })
+
+  it('exige ambas fechas', () => {
+    const errores = validarFiltroVentas({ desde: '', hasta: '' })
+    expect(errores.desde).toBe('Elige la fecha de inicio.')
+    expect(errores.hasta).toBe('Elige la fecha de término.')
+  })
+
+  it('no permite un rango invertido', () => {
+    expect(validarFiltroVentas({ desde: '2026-12-01', hasta: '2026-11-01' }).hasta)
+      .toBe('La fecha de término no puede ser anterior a la de inicio.')
   })
 })

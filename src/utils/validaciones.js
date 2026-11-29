@@ -105,3 +105,22 @@ export function validarUbicacion(datos) {
 
   return errores;
 }
+
+// Filtro del resumen de ventas: dos fechas AAAA-MM-DD y desde <= hasta
+export function validarFiltroVentas(datos) {
+  const errores = {};
+
+  if (!datos.desde) {
+    errores.desde = "Elige la fecha de inicio.";
+  }
+
+  if (!datos.hasta) {
+    errores.hasta = "Elige la fecha de término.";
+  }
+
+  if (datos.desde && datos.hasta && datos.desde > datos.hasta) {
+    errores.hasta = "La fecha de término no puede ser anterior a la de inicio.";
+  }
+
+  return errores;
+}

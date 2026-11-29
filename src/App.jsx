@@ -18,6 +18,7 @@ import OrderDetailPage from "./pages/OrderDetailPage";
 import OrdersPanelPage from "./pages/OrdersPanelPage";
 import ProductsAdminPage from "./pages/ProductsAdminPage";
 import UbicacionesAdminPage from "./pages/UbicacionesAdminPage";
+import VentasPage from "./pages/VentasPage";
 
 function App() {
   return (
@@ -46,7 +47,11 @@ function App() {
         <Route
           path="/gestion/ubicaciones"
           element={<RutaProtegida roles={["ADMIN"]} pagina={<UbicacionesAdminPage />} />}
-        />        
+        />    
+        <Route
+          path="/reportes/ventas"
+          element={<RutaProtegida roles={["ADMIN"]} pagina={<VentasPage />} />}
+        />            
         <Route path="/sin-permiso" element={<RutaProtegida pagina={<SinPermisoPage />} />} />
         <Route path="*" element={<RutaProtegida pagina={<NotFoundPage />} />} />
       </Routes>

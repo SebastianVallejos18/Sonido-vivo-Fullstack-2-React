@@ -61,3 +61,11 @@ export async function cambiarEstado(id, codigoEstado) {
   const respuesta = await api.patch("/pedidos/" + id + "/estado", { estado: codigoEstado });
   return desdeApi(respuesta.data);
 }
+
+// Reporte (solo ADMIN): totales, ventas por día o mes y más vendidos
+export async function obtenerResumenVentas(filtros) {
+  const respuesta = await api.get("/pedidos/resumen", {
+    params: { desde: filtros.desde, hasta: filtros.hasta, agrupar: filtros.agrupar },
+  });
+  return respuesta.data;
+}
