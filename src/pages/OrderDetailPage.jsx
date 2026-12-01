@@ -6,6 +6,7 @@ import { obtenerMensajeError, obtenerSesion } from "../services/authService";
 import { formatearPrecio } from "../utils/precios";
 import { urlComoLlegar } from "../utils/ubicaciones";
 import MapaTienda from "../components/organisms/MapaTienda";
+import { obtenerPedido, crearPago, irAlPago, verificarPago } from "../services/pedidosService";
 
 // Detalle de un pedido. Si un cliente abre uno ajeno, la API responde 403.
 function OrderDetailPage() {
@@ -30,6 +31,17 @@ function OrderDetailPage() {
     }
   }
 
+    // Si ya pagó pero no volvió a la tienda: se le pregunta a Mercado Pago por este pedido
+  async function handleVerificar() {
+    try {
+      const actualizado = await verificarPago(pedido.id);
+      setPedido(actualizado);
+      setErrorPago(actualizado.codigoPago === "PENDIENTE" ? "Mercado Pago aún no registra un pago para este pedido." : "");
+    } catch (e) {
+      setErrorPago(obtenerMensajeError(e));
+    }
+  }
+
   let contenido;
   if (error) {
     contenido = <div className="alert alert-danger" role="alert">{error}</div>;
@@ -49,8 +61,11 @@ function OrderDetailPage() {
         {sesion?.usuario.rol === "CLIENTE" && pedido.codigoPago === "PENDIENTE" ? (
           <div className="mb-3">
             {errorPago ? <div className="alert alert-danger" role="alert">{errorPago}</div> : null}
-            <button type="button" className="btn btn-primary" onClick={handlePagar}>
+            <button type="button" className="btn btn-primary me-2" onClick={handlePagar}>
               Pagar con Mercado Pago
+            </button>
+            <button type="button" className="btn btn-outline-secondary" onClick={handleVerificar}>
+              Ya pagué: verificar pago
             </button>
           </div>
         ) : null}

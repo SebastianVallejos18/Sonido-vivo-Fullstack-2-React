@@ -2,9 +2,9 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import OrderDetailPage from './OrderDetailPage'
-import { obtenerPedido, crearPago, irAlPago } from '../services/pedidosService'
+import { obtenerPedido, crearPago, irAlPago, verificarPago } from '../services/pedidosService'
 
-vi.mock('../services/pedidosService', () => ({ obtenerPedido: vi.fn(), crearPago: vi.fn(), irAlPago: vi.fn() }))
+vi.mock('../services/pedidosService', () => ({ obtenerPedido: vi.fn(), crearPago: vi.fn(), irAlPago: vi.fn(), verificarPago: vi.fn() }))
 
 function renderPage(ruta) {
   return render(
@@ -102,6 +102,34 @@ function guardarSesion(rol) {
     expect(await screen.findByText('Pago: Pendiente de pago')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Pagar con Mercado Pago' })).not.toBeInTheDocument()
   })
+
+
+  it('"Ya pagué: verificar pago" actualiza el pedido con lo que registra Mercado Pago', async () => {
+    const user = userEvent.setup()
+    guardarSesion('CLIENTE')
+    obtenerPedido.mockResolvedValue(pendiente)
+    verificarPago.mockResolvedValue({ ...pendiente, codigoPago: 'APROBADO', pago: 'Pagado' })
+    renderPage('/pedidos/9')
+
+    await user.click(await screen.findByRole('button', { name: 'Ya pagué: verificar pago' }))
+
+    expect(verificarPago).toHaveBeenCalledWith(9)
+    expect(await screen.findByText('Pago: Pagado')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Pagar con Mercado Pago' })).not.toBeInTheDocument()
+  })
+
+  it('si Mercado Pago aún no tiene el pago, lo avisa y el pedido sigue pendiente', async () => {
+    const user = userEvent.setup()
+    guardarSesion('CLIENTE')
+    obtenerPedido.mockResolvedValue(pendiente)
+    verificarPago.mockResolvedValue(pendiente)
+    renderPage('/pedidos/9')
+
+    await user.click(await screen.findByRole('button', { name: 'Ya pagué: verificar pago' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('aún no registra un pago')
+  })
+
 
   it('muestra el error si el pedido es de otro cliente (403)', async () => {
     obtenerPedido.mockRejectedValue({ response: { status: 403, data: { error: 'Permiso insuficiente' } } })

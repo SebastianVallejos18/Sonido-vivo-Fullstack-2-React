@@ -85,6 +85,14 @@ export async function confirmarPago(pagoId) {
   return desdeApi(respuesta.data);
 }
 
+// Si el cliente no volvió a la tienda después de pagar: el backend busca el pago del pedido
+export async function verificarPago(pedidoId) {
+  const respuesta = await api.post("/pagos/verificar", { pedido_id: pedidoId });
+  return desdeApi(respuesta.data);
+}
+
+
+
 // Lleva al navegador a la página de pago (en las pruebas se reemplaza)
 export function irAlPago(url) {
   window.location.assign(url);
