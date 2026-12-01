@@ -4,8 +4,10 @@ import { MemoryRouter } from 'react-router-dom'
 import OrderTable from './OrderTable'
 
 const pedidos = [
-  { id: 1, fecha: '2026-11-27T12:00:00Z', cliente: 'Ana', metodo: 'despacho', total: 129990, codigoEstado: 'EN_PREPARACION', estado: 'En preparación' },
-  { id: 2, fecha: '2026-11-27T12:00:00Z', cliente: 'Beto', metodo: 'retiro', total: 8990, codigoEstado: 'ENTREGADO', estado: 'Entregado' },
+  { id: 1, fecha: '2026-11-27T12:00:00Z', cliente: 'Ana', metodo: 'despacho', total: 129990, codigoEstado: 'EN_PREPARACION', estado: 'En preparación', codigoPago: 'APROBADO', pago: 'Pagado' },
+  { id: 2, fecha: '2026-11-27T12:00:00Z', cliente: 'Beto', metodo: 'retiro', total: 8990, codigoEstado: 'ENTREGADO', estado: 'Entregado', codigoPago: 'APROBADO', pago: 'Pagado' },
+  { id: 3, fecha: '2026-11-27T12:00:00Z', cliente: 'Carla', metodo: 'despacho', total: 5000, codigoEstado: 'EN_PREPARACION', estado: 'En preparación', codigoPago: 'PENDIENTE', pago: 'Pendiente de pago' },
+  { id: 4, fecha: '2026-11-27T12:00:00Z', cliente: 'Dani', metodo: 'despacho', total: 5000, codigoEstado: 'ANULADO', estado: 'Anulado', codigoPago: 'RECHAZADO', pago: 'Pago rechazado' },
 ]
 
 function renderTabla(props) {
@@ -27,7 +29,10 @@ describe('OrderTable', () => {
     expect(screen.getByText('#1')).toBeInTheDocument()
     expect(screen.getByText('$129.990')).toBeInTheDocument()
     expect(screen.getByText('Retiro en tienda')).toBeInTheDocument()
-    expect(screen.getByText('En preparación')).toBeInTheDocument()
+    expect(screen.getAllByText('En preparación')).toHaveLength(2)
+    expect(screen.getByText('Pendiente de pago')).toBeInTheDocument()
+    expect(screen.getByText('Anulado')).toBeInTheDocument()
+    expect(screen.getByText('Pago rechazado')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Ver detalle del pedido 1' })).toHaveAttribute('href', '/pedidos/1')
   })
 
@@ -36,6 +41,13 @@ describe('OrderTable', () => {
     expect(screen.queryByRole('columnheader', { name: 'Cliente' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
+
+  it('el vendedor no puede despachar un pedido sin pago aprobado', () => {
+    renderTabla({ mostrarCliente: true, onAvanzar: vi.fn() })
+    expect(screen.queryByRole('button', { name: 'Marcar pedido 3 como Despachado' })).not.toBeInTheDocument()
+  })
+
+
 
   it('en modo vendedor muestra el cliente y el botón para avanzar solo si hay siguiente estado', async () => {
     const user = userEvent.setup()

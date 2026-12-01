@@ -6,8 +6,14 @@ const COLOR_ESTADO = {
   EN_PREPARACION: "bg-warning text-dark",
   DESPACHADO: "bg-info text-dark",
   ENTREGADO: "bg-success",
+  ANULADO: "bg-secondary",
 };
 
+const COLOR_PAGO = {
+  PENDIENTE: "bg-warning text-dark",
+  APROBADO: "bg-success",
+  RECHAZADO: "bg-danger",
+};
 // -- Props
 // pedidos: lista de pedidos
 // mostrarCliente: true en el panel del vendedor
@@ -28,12 +34,13 @@ function OrderTable(props) {
             <th scope="col">Entrega</th>
             <th scope="col">Total</th>
             <th scope="col">Estado</th>
+            <th scope="col">Pago</th>
             <th scope="col">Acciones</th>
           </tr>
         </thead>
         <tbody>
           {props.pedidos.map((pedido) => {
-            const siguiente = siguienteEstado(pedido.codigoEstado);
+            const siguiente = pedido.codigoPago === "APROBADO" ? siguienteEstado(pedido.codigoEstado) : null;
             return (
               <tr key={pedido.id}>
                 <td>#{pedido.id}</td>
@@ -43,6 +50,9 @@ function OrderTable(props) {
                 <td>{formatearPrecio(pedido.total)}</td>
                 <td>
                   <span className={"badge " + COLOR_ESTADO[pedido.codigoEstado]}>{pedido.estado}</span>
+                </td>
+                 <td>
+                  <span className={"badge " + COLOR_PAGO[pedido.codigoPago]}>{pedido.pago}</span>
                 </td>
                 <td className="d-flex gap-2">
                   <Link

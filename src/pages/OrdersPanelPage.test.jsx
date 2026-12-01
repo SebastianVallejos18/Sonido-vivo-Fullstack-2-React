@@ -6,7 +6,7 @@ import { obtenerPedidos, cambiarEstado } from '../services/pedidosService'
 
 vi.mock('../services/pedidosService', () => ({ obtenerPedidos: vi.fn(), cambiarEstado: vi.fn() }))
 
-const pedido = { id: 1, fecha: '2026-11-27T12:00:00Z', cliente: 'Ana', metodo: 'despacho', total: 129990, codigoEstado: 'EN_PREPARACION', estado: 'En preparación' }
+const pedido = { id: 1, fecha: '2026-11-27T12:00:00Z', cliente: 'Ana', metodo: 'despacho', total: 129990, codigoEstado: 'EN_PREPARACION', estado: 'En preparación', codigoPago: 'APROBADO', pago: 'Pagado' }
 
 function renderPage() {
   return render(<MemoryRouter><OrdersPanelPage /></MemoryRouter>)

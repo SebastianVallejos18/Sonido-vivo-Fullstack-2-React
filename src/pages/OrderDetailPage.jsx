@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import HomePageTemplate from "../components/templates/HomePageTemplate";
-import { obtenerPedido } from "../services/pedidosService";
-import { obtenerMensajeError } from "../services/authService";
+import { obtenerPedido, crearPago, irAlPago } from "../services/pedidosService";
+import { obtenerMensajeError, obtenerSesion } from "../services/authService";
 import { formatearPrecio } from "../utils/precios";
 import { urlComoLlegar } from "../utils/ubicaciones";
 import MapaTienda from "../components/organisms/MapaTienda";
@@ -12,12 +12,23 @@ function OrderDetailPage() {
   const params = useParams();
   const [pedido, setPedido] = useState(null);
   const [error, setError] = useState("");
+  const [errorPago, setErrorPago] = useState("");
+  const sesion = obtenerSesion();
 
   useEffect(() => {
     obtenerPedido(params.id)
       .then((encontrado) => setPedido(encontrado))
       .catch((e) => setError(obtenerMensajeError(e)));
   }, [params.id]);
+
+  // Un pedido que quedó pendiente (ej: el cliente cerró Mercado Pago) se puede pagar después
+  async function handlePagar() {
+    try {
+      irAlPago(await crearPago(pedido.id));
+    } catch (e) {
+      setErrorPago(obtenerMensajeError(e));
+    }
+  }
 
   let contenido;
   if (error) {
@@ -33,7 +44,16 @@ function OrderDetailPage() {
         <p className="mb-1">
           {pedido.metodo === "despacho" ? "Despacho a: " + pedido.direccion : "Retiro en tienda"}
         </p>
-        <p className="mb-3">Estado: {pedido.estado}</p>
+       <p className="mb-1">Estado: {pedido.estado}</p>
+       <p className="mb-3">Pago: {pedido.pago}</p>
+        {sesion?.usuario.rol === "CLIENTE" && pedido.codigoPago === "PENDIENTE" ? (
+          <div className="mb-3">
+            {errorPago ? <div className="alert alert-danger" role="alert">{errorPago}</div> : null}
+            <button type="button" className="btn btn-primary" onClick={handlePagar}>
+              Pagar con Mercado Pago
+            </button>
+          </div>
+        ) : null}
 
         {pedido.retiro ? (
           <div className="mb-3">

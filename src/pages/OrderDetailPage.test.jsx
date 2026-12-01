@@ -1,9 +1,10 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import OrderDetailPage from './OrderDetailPage'
-import { obtenerPedido } from '../services/pedidosService'
+import { obtenerPedido, crearPago, irAlPago } from '../services/pedidosService'
 
-vi.mock('../services/pedidosService', () => ({ obtenerPedido: vi.fn() }))
+vi.mock('../services/pedidosService', () => ({ obtenerPedido: vi.fn(), crearPago: vi.fn(), irAlPago: vi.fn() }))
 
 function renderPage(ruta) {
   return render(
@@ -15,7 +16,39 @@ function renderPage(ruta) {
   )
 }
 
-describe('OrderDetailPage', () => {
+function guardarSesion(rol) {
+  const payload = { exp: Math.floor(Date.now() / 1000) + 3600 }
+  const token = 'x.' + btoa(JSON.stringify(payload)) + '.firma'
+  localStorage.setItem('sesion', JSON.stringify({ token, usuario: { id: 3, nombre: 'Ana', email: 'ana@correo.cl', rol } }))
+}
+
+  const pendiente = {
+  id: 9, cliente: 'Ana', correo: 'ana@correo.cl', telefono: '+56912345678', metodo: 'despacho',
+  direccion: 'Av. Libertad 123', estado: 'En preparación', codigoPago: 'PENDIENTE', pago: 'Pendiente de pago', total: 5000,
+  items: [{ producto_id: 5, nombre: 'Púas', cantidad: 1, precio_unitario: 5000 }],
+}
+
+  describe('OrderDetailPage', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    vi.clearAllMocks()
+  })
+
+  it('pide el pedido de la URL y muestra sus productos y total', async () => {
+    obtenerPedido.mockResolvedValue({
+      id: 7, cliente: 'Ana', correo: 'ana@correo.cl', telefono: '+56912345678', metodo: 'despacho',
+      direccion: 'Av. Libertad 123', estado: 'En preparación', total: 259980,
+      items: [{ producto_id: 5, nombre: 'Guitarra Folk', cantidad: 2, precio_unitario: 129990 }],
+    })
+    renderPage('/pedidos/7')
+
+    expect(await screen.findByRole('heading', { name: 'Pedido #7' })).toBeInTheDocument()
+    expect(obtenerPedido).toHaveBeenCalledWith('7')
+    expect(screen.getByText('2 x Guitarra Folk')).toBeInTheDocument()
+    expect(screen.getByText('Despacho a: Av. Libertad 123')).toBeInTheDocument()
+    expect(screen.getByText('Total: $259.980')).toBeInTheDocument()
+  })
+
   it('pide el pedido de la URL y muestra sus productos y total', async () => {
     obtenerPedido.mockResolvedValue({
       id: 7, cliente: 'Ana', correo: 'ana@correo.cl', telefono: '+56912345678', metodo: 'despacho',
@@ -44,6 +77,30 @@ describe('OrderDetailPage', () => {
     expect(screen.getByRole('link', { name: 'Cómo llegar' }))
       .toHaveAttribute('href', 'https://www.google.com/maps/dir/?api=1&destination=-32.975,-71.54')
     expect(container.querySelector('.leaflet-container')).toBeInTheDocument()
+  })
+
+
+  it('el cliente puede pagar después un pedido que quedó pendiente', async () => {
+    const user = userEvent.setup()
+    guardarSesion('CLIENTE')
+    obtenerPedido.mockResolvedValue(pendiente)
+    crearPago.mockResolvedValue('https://www.mercadopago.cl/checkout?pref_id=p9')
+    renderPage('/pedidos/9')
+
+    expect(await screen.findByText('Pago: Pendiente de pago')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Pagar con Mercado Pago' }))
+
+    expect(crearPago).toHaveBeenCalledWith(9)
+    expect(irAlPago).toHaveBeenCalledWith('https://www.mercadopago.cl/checkout?pref_id=p9')
+  })
+
+  it('un pedido pagado o visto por el vendedor no muestra el botón de pago', async () => {
+    guardarSesion('VENDEDOR')
+    obtenerPedido.mockResolvedValue(pendiente)
+    renderPage('/pedidos/9')
+
+    expect(await screen.findByText('Pago: Pendiente de pago')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Pagar con Mercado Pago' })).not.toBeInTheDocument()
   })
 
   it('muestra el error si el pedido es de otro cliente (403)', async () => {
