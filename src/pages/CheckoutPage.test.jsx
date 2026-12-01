@@ -3,11 +3,11 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import CheckoutPage from './CheckoutPage'
 import { agregarProducto, obtenerCarrito } from '../services/carritoService'
-import { crearPedido } from '../services/pedidosService'
+import { crearPedido, crearPago, irAlPago } from '../services/pedidosService'
 import { obtenerUbicaciones } from '../services/ubicacionesService'
 
 // El pedido se crea en la API: aquí se reemplaza por una función falsa
-vi.mock('../services/pedidosService', () => ({ crearPedido: vi.fn() }))
+vi.mock('../services/pedidosService', () => ({ crearPedido: vi.fn(), crearPago: vi.fn(), irAlPago: vi.fn() }))
 vi.mock('../services/ubicacionesService', () => ({ obtenerUbicaciones: vi.fn() }))
 
 const ubicaciones = [
@@ -46,7 +46,7 @@ describe('CheckoutPage', () => {
     obtenerUbicaciones.mockResolvedValue(ubicaciones)
   })
 
-  it('avisa que no hay productos si el carrito está vacío', () => {
+   it('avisa que no hay productos si el carrito está vacío', () => {
     renderPage()
 
     expect(screen.getByRole('heading', { name: 'No hay productos para confirmar' })).toBeInTheDocument()
@@ -83,9 +83,10 @@ describe('CheckoutPage', () => {
     expect(obtenerCarrito()).toHaveLength(1)
   })
 
-  it('al confirmar: crea el pedido en la API, vacía el carrito y apaga el contador', async () => {
+  it('al confirmar: crea el pedido, vacía el carrito y lleva a pagar a Mercado Pago', async () => {
     const user = userEvent.setup()
     crearPedido.mockResolvedValue({ id: 1, metodo: 'despacho', direccion: 'Av. Libertad 123', estado: 'En preparación', total: 259980 })
+    crearPago.mockResolvedValue('https://www.mercadopago.cl/checkout/v1/redirect?pref_id=abc')
     agregarProducto(guitarra)
     agregarProducto(guitarra)
     renderPage()
@@ -96,12 +97,30 @@ describe('CheckoutPage', () => {
     await user.type(screen.getByLabelText('Dirección de despacho'), 'Av. Libertad 123')
     await user.click(screen.getByRole('button', { name: 'Confirmar pedido' }))
 
-    expect(await screen.findByRole('heading', { name: '¡Pedido confirmado!' })).toBeInTheDocument()
-    expect(screen.getByText('Número de pedido: #1')).toBeInTheDocument()
     expect(crearPedido).toHaveBeenCalledWith(
       expect.objectContaining({ telefono: '+56912345678', metodo: 'despacho', direccion: 'Av. Libertad 123' }),
       [{ id: 5, nombre: 'Guitarra Acústica Folk', imagen: '/guitarra.jpeg', precio: '$129.990', cantidad: 2 }]
     )
+    expect(crearPago).toHaveBeenCalledWith(1)
+    expect(irAlPago).toHaveBeenCalledWith('https://www.mercadopago.cl/checkout/v1/redirect?pref_id=abc')
+    expect(obtenerCarrito()).toEqual([])
+  })
+
+  it('si Mercado Pago no responde, el pedido queda reservado y se avisa que puede pagarlo después', async () => {
+    const user = userEvent.setup()
+    crearPedido.mockResolvedValue({ id: 1, metodo: 'despacho', direccion: 'Av. Libertad 123', estado: 'En preparación', pago: 'Pendiente de pago', total: 129990 })
+    crearPago.mockRejectedValue(new Error('502'))
+    agregarProducto(guitarra)
+    renderPage()
+
+    await user.type(screen.getByLabelText('Número de teléfono'), '+56912345678')
+    await user.type(screen.getByLabelText('Dirección de despacho'), 'Av. Libertad 123')
+    await user.click(screen.getByRole('button', { name: 'Confirmar pedido' }))
+
+    expect(await screen.findByRole('heading', { name: '¡Pedido confirmado!' })).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('No se pudo abrir Mercado Pago')
+    expect(screen.getByText('Pago: Pendiente de pago')).toBeInTheDocument()
+    expect(irAlPago).not.toHaveBeenCalled()
     expect(obtenerCarrito()).toEqual([])
     expect(screen.queryByTestId('contador-carrito')).not.toBeInTheDocument()
   })

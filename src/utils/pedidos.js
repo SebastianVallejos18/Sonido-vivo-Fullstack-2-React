@@ -5,7 +5,18 @@ const TEXTO_ESTADO = {
   EN_PREPARACION: "En preparación",
   DESPACHADO: "Despachado",
   ENTREGADO: "Entregado",
+  ANULADO: "Anulado",
 };
+
+const TEXTO_PAGO = {
+  PENDIENTE: "Pendiente de pago",
+  APROBADO: "Pagado",
+  RECHAZADO: "Pago rechazado",
+};
+
+export function textoPago(codigo) {
+  return TEXTO_PAGO[codigo] || codigo;
+}
 
 export function textoEstado(codigo) {
   return TEXTO_ESTADO[codigo] || codigo;

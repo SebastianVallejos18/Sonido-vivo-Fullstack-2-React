@@ -1,5 +1,5 @@
 import { api } from "./api";
-import { itemsParaApi, textoEstado } from "../utils/pedidos";
+import { itemsParaApi, textoEstado, textoPago } from "../utils/pedidos";
 
 // DTO de salida: lo que llega de la API -> lo que usan los componentes
 function desdeApi(pedido) {
@@ -13,6 +13,8 @@ function desdeApi(pedido) {
     telefono: pedido.telefono,
     codigoEstado: pedido.estado, // EN_PREPARACION, DESPACHADO, ENTREGADO
     estado: textoEstado(pedido.estado), // texto para mostrar
+    codigoPago: pedido.estado_pago, // PENDIENTE, APROBADO, RECHAZADO
+    pago: textoPago(pedido.estado_pago),
     total: pedido.total,
     items: pedido.items || [],
     // Solo los pedidos con retiro traen la ubicación (misma forma que usa el mapa)
@@ -68,4 +70,22 @@ export async function obtenerResumenVentas(filtros) {
     params: { desde: filtros.desde, hasta: filtros.hasta, agrupar: filtros.agrupar },
   });
   return respuesta.data;
+}
+
+
+// ---------- Pago con Mercado Pago ----------
+// Pide al backend el cobro del pedido y devuelve el link de pago de Mercado Pago
+export async function crearPago(pedidoId) {
+  const respuesta = await api.post("/pagos/preferencia", { pedido_id: pedidoId });
+  return respuesta.data.init_point;
+}
+// Al volver de Mercado Pago: el backend consulta el pago y actualiza el pedido
+export async function confirmarPago(pagoId) {
+  const respuesta = await api.post("/pagos/confirmar", { pago_id: pagoId });
+  return desdeApi(respuesta.data);
+}
+
+// Lleva al navegador a la página de pago (en las pruebas se reemplaza)
+export function irAlPago(url) {
+  window.location.assign(url);
 }
