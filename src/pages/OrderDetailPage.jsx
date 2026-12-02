@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import HomePageTemplate from "../components/templates/HomePageTemplate";
-import { obtenerPedido, crearPago, irAlPago } from "../services/pedidosService";
 import { obtenerMensajeError, obtenerSesion } from "../services/authService";
 import { formatearPrecio } from "../utils/precios";
 import { urlComoLlegar } from "../utils/ubicaciones";
