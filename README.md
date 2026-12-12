@@ -3,8 +3,8 @@
 Aplicación web (SPA) de la tienda **Sonido Vivo** en **React + Vite**, conectada a la API REST del backend.
  
 - **Backend:** [backend-fullstack-2](https://github.com/SebastianVallejos18/backend-fullstack-2)
-- **Aplicación desplegada:** http://34.237.71.249:5173
-- **Documentación de la API (Swagger):** http://34.237.71.249:5173/api-docs
+- **Aplicación desplegada:** http://32.195.40.10:5173
+- **Documentación de la API (Swagger):** http://32.195.40.10:5173/api-docs
 
 Desarrollo Full Stack II (DSY1104) · Grupo 6
  
