@@ -97,4 +97,9 @@ describe('ProductDetail', () => {
     render(<MemoryRouter><ProductDetail product={{ ...producto, stock: 0 }} /></MemoryRouter>)
     expect(screen.getByRole('button', { name: 'Agotado' })).toBeDisabled()
   })
+
+  it('muestra marca, modelo y código del catálogo', () => {
+    renderDetail({ ...producto, codigo: 'GA001', marca: 'Yamaha', modelo: 'F310' })
+    expect(screen.getByText('Yamaha · Modelo F310 · Código GA001')).toBeInTheDocument()
+  })
 })

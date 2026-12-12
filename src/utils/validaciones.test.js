@@ -115,9 +115,16 @@ describe('validarUsuario', () => {
 describe('validarProducto', () => {
   const categorias = ['Guitarras Acústicas', 'Bajos Eléctricos']
   const valido = {
-    nombre: 'Ukelele Soprano', descripcion: '', precio: '49990', stock: '5',
-    descuento: '0', categoria: 'Guitarras Acústicas', imagen: '/guitarra.jpeg',
+    codigo: '', nombre: 'Ukelele Soprano', marca: '', modelo: '', descripcion: '', precio: '49990', stock: '5',
+    stockMinimo: '3', descuento: '0', categoria: 'Guitarras Acústicas', imagen: '/guitarra.jpeg',
   }
+
+  it('valida el código (opcional, hasta 10 letras/números/guiones) y el stock mínimo', () => {
+    expect(validarProducto({ ...valido, codigo: 'UK-001' }, categorias)).toEqual({})
+    const errores = validarProducto({ ...valido, codigo: 'código con espacios', stockMinimo: '-1' }, categorias)
+    expect(errores.codigo).toBe('El código admite hasta 10 letras, números o guiones.')
+    expect(errores.stockMinimo).toBe('El stock mínimo debe ser un número entero mayor o igual a 0.')
+  })
 
   it('no marca errores con datos válidos', () => {
     expect(validarProducto(valido, categorias)).toEqual({})

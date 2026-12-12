@@ -21,7 +21,7 @@ vi.mock('../services/productosService', () => ({
 
 const categorias = [{ id: 1, slug: 'guitarras', titulo: 'Guitarras' }]
 const productos = [
-  { id: 1, nombre: 'Guitarra Folk', descripcion: '', categoria: 'Guitarras', precio: 129990, stock: 10, descuento: 0, imagen: '/guitarra.jpeg' },
+  { id: 1, codigo: 'GA001', nombre: 'Guitarra Folk', marca: 'Yamaha', modelo: 'F310', descripcion: '', categoria: 'Guitarras', precio: 129990, stock: 10, stockMinimo: 3, descuento: 0, imagen: '/guitarra.jpeg' },
 ]
 
 function guardarSesion(rol) {

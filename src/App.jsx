@@ -20,6 +20,7 @@ import ProductsAdminPage from "./pages/ProductsAdminPage";
 import UbicacionesAdminPage from "./pages/UbicacionesAdminPage";
 import PagoResultadoPage from "./pages/PagoResultadoPage";
 import VentasPage from "./pages/VentasPage";
+import StockCriticoPage from "./pages/StockCriticoPage";
 
 function App() {
   return (
@@ -33,7 +34,6 @@ function App() {
 
         <Route path="/contact" element={<RutaProtegida pagina={<ContactPage />} />} />
         <Route path="/carrito" element={<RutaProtegida pagina={<CartPage />} />} />
-        <Route path="/confirmacion" element={<CheckoutPage />} />
         <Route path="/producto/:slug" element={<RutaProtegida pagina={<ProductDetailPage />} />} />
         <Route path="/ofertas" element={<RutaProtegida pagina={<OffersPage />} />} />
         <Route path="/admin" element={<RutaProtegida roles={["ADMIN"]} pagina={<AdminUsersPage />} />} />
@@ -45,6 +45,10 @@ function App() {
          <Route
           path="/gestion/productos"
           element={<RutaProtegida roles={["ADMIN", "VENDEDOR"]} pagina={<ProductsAdminPage />} />}
+        />
+        <Route
+          path="/gestion/stock-critico"
+          element={<RutaProtegida roles={["ADMIN", "VENDEDOR"]} pagina={<StockCriticoPage />} />}
         />
         <Route
           path="/gestion/ubicaciones"

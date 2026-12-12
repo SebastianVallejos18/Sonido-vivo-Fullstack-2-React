@@ -34,7 +34,12 @@ function ProductDetail(props) {
 
         <div className="col-12 col-md-6">
           <p className="text-muted mb-1">{props.product.categoria}</p>
-          <Title level="h2" className="mb-3" text={props.product.nombre} />
+          <Title level="h2" className="mb-1" text={props.product.nombre} />
+          {props.product.marca ? (
+            <p className="text-muted mb-3">
+              {props.product.marca} · Modelo {props.product.modelo} · Código {props.product.codigo}
+            </p>
+          ) : null}
           <p className="h3 mb-1">{props.product.precio}</p>
 
           {props.product.precioOriginal ? (

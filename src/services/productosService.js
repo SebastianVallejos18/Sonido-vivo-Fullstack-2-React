@@ -10,10 +10,14 @@ export async function obtenerCatalogo() {
 function productoDesdeApi(producto) {
   return {
     id: producto.id,
+    codigo: producto.codigo || "",
     nombre: producto.nombre,
+    marca: producto.marca || "",
+    modelo: producto.modelo || "",
     descripcion: producto.descripcion || "",
     precio: producto.precio,
     stock: producto.stock,
+    stockMinimo: producto.stock_minimo,
     imagen: producto.imagen,
     descuento: producto.descuento,
     categoria: producto.categoria, 
@@ -24,10 +28,14 @@ function productoDesdeApi(producto) {
 function productoHaciaApi(datos, categorias) {
   const categoria = categorias.find((elemento) => elemento.titulo === datos.categoria);
   return {
+    codigo: datos.codigo.trim(),
     nombre: datos.nombre.trim(),
+    marca: datos.marca.trim(),
+    modelo: datos.modelo.trim(),
     descripcion: datos.descripcion.trim(),
     precio: Number(datos.precio),
     stock: Number(datos.stock),
+    stock_minimo: Number(datos.stockMinimo),
     descuento: Number(datos.descuento),
     imagen: datos.imagen,
     categoria_id: categoria.id,
@@ -36,6 +44,12 @@ function productoHaciaApi(datos, categorias) {
 
 export async function obtenerProductos() {
   const respuesta = await api.get("/productos");
+  return respuesta.data.map(productoDesdeApi);
+}
+
+// Stock crítico (VENDEDOR y ADMIN): el backend calcula stock <= stock mínimo
+export async function obtenerStockCritico() {
+  const respuesta = await api.get("/productos/criticos");
   return respuesta.data.map(productoDesdeApi);
 }
 

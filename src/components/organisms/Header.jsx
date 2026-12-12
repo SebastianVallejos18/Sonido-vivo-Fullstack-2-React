@@ -104,6 +104,11 @@ function Header() {
               </Nav.Link>
             ) : null}
 
+          {tieneRol(sesion, "ADMIN", "VENDEDOR") ? (
+            <Nav.Link as={NavLink} to="/gestion/stock-critico">
+              Stock crítico
+            </Nav.Link>
+          ) : null}
 
           {tieneRol(sesion, "ADMIN", "VENDEDOR") ? (
             <Nav.Link as={NavLink} to="/vendedor/pedidos">

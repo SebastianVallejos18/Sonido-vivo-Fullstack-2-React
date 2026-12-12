@@ -69,6 +69,15 @@ export function validarProducto(datos, categorias) {
     errores.stock = "El stock debe ser un número entero mayor o igual a 0.";
   }
 
+  if (!/^\d+$/.test(String(datos.stockMinimo))) {
+    errores.stockMinimo = "El stock mínimo debe ser un número entero mayor o igual a 0.";
+  }
+
+  // El código es opcional; si viene, máximo 10 letras, números o guiones (ej: GA001)
+  if (datos.codigo.trim() && !/^[A-Za-z0-9-]{1,10}$/.test(datos.codigo.trim())) {
+    errores.codigo = "El código admite hasta 10 letras, números o guiones.";
+  }
+
   const descuento = String(datos.descuento);
   if (!/^\d+$/.test(descuento) || Number(descuento) > 90) {
     errores.descuento = "El descuento debe estar entre 0 y 90.";

@@ -5,8 +5,8 @@ import ProductForm from './ProductForm'
 const categorias = ['Guitarras Acústicas', 'Bajos Eléctricos']
 
 const producto = {
-  id: 3, nombre: 'Bajo Jazz', descripcion: 'Alder', precio: 699990, stock: 4,
-  descuento: 0, categoria: 'Bajos Eléctricos', imagen: '/bajo.jpeg',
+  id: 3, codigo: 'BA002', nombre: 'Bajo Jazz', marca: 'Fender', modelo: 'Player Jazz', descripcion: 'Alder',
+  precio: 699990, stock: 4, stockMinimo: 2, descuento: 0, categoria: 'Bajos Eléctricos', imagen: '/bajo.jpeg',
 }
 
 describe('ProductForm', () => {
@@ -42,8 +42,8 @@ describe('ProductForm', () => {
     await user.click(screen.getByRole('button', { name: 'Crear producto' }))
 
     expect(fakeSubmit).toHaveBeenCalledWith({
-      nombre: 'Ukelele Soprano', descripcion: '', precio: '49990', stock: '5',
-      descuento: '0', categoria: 'Guitarras Acústicas', imagen: '/guitarra.jpeg',
+      codigo: '', nombre: 'Ukelele Soprano', marca: '', modelo: '', descripcion: '', precio: '49990', stock: '5',
+      stockMinimo: '3', descuento: '0', categoria: 'Guitarras Acústicas', imagen: '/guitarra.jpeg',
     })
   })
 

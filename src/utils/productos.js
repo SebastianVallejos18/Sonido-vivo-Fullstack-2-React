@@ -39,7 +39,10 @@ export function agruparPorCategoria(productos) {
 
     categoria.productos.push({
       id: producto.id,
+      codigo: producto.codigo,
       nombre: producto.nombre,
+      marca: producto.marca,
+      modelo: producto.modelo,
       descripcion: producto.descripcion,
       imagen: producto.imagen,
       precio: formatearPrecio(producto.precio),
