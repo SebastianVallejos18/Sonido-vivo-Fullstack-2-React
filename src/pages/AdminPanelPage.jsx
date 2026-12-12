@@ -19,6 +19,7 @@ function contar(filas, estado) {
 const SECCIONES = [
   { ruta: "/vendedor/pedidos", titulo: "Pedidos", texto: "Avanzar estados y revisar pagos" },
   { ruta: "/gestion/productos", titulo: "Inventario", texto: "Productos, precios y stock" },
+  { ruta: "/gestion/categorias", titulo: "Categorías", texto: "Organizar el catálogo" },
   { ruta: "/gestion/stock-critico", titulo: "Stock crítico", texto: "Productos por reponer" },
   { ruta: "/reportes/ventas", titulo: "Reportes", texto: "Ventas y pedidos por estado" },
   { ruta: "/admin", titulo: "Usuarios", texto: "Cuentas y roles" },

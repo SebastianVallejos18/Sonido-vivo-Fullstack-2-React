@@ -65,7 +65,7 @@ describe('AdminPanelPage', () => {
 
     const secciones = await screen.findByRole('navigation', { name: 'Secciones del panel' })
     expect(within(secciones).getByRole('link', { name: /Stock crítico/ })).toHaveAttribute('href', '/gestion/stock-critico')
-    expect(within(secciones).getAllByRole('link')).toHaveLength(6)
+    expect(within(secciones).getAllByRole('link')).toHaveLength(7)
   })
 
   it('si la API falla muestra el error', async () => {
