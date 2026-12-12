@@ -72,6 +72,18 @@ export async function obtenerResumenVentas(filtros) {
   return respuesta.data;
 }
 
+// Pedidos por estado de entrega y de pago en el período (solo ADMIN)
+export async function obtenerResumenEstados(filtros) {
+  const respuesta = await api.get("/pedidos/estados", {
+    params: { desde: filtros.desde, hasta: filtros.hasta },
+  });
+  const datos = respuesta.data;
+  return {
+    ...datos,
+    por_estado: datos.por_estado.map((fila) => ({ ...fila, texto: textoEstado(fila.estado) })),
+    por_pago: datos.por_pago.map((fila) => ({ ...fila, texto: textoPago(fila.estado) })),
+  };
+}
 
 // ---------- Pago con Mercado Pago ----------
 // Pide al backend el cobro del pedido y devuelve el link de pago de Mercado Pago

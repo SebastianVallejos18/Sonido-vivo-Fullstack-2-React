@@ -28,15 +28,16 @@ describe("Header según la sesión", () => {
     expect(screen.queryByText("Admin")).not.toBeInTheDocument();
   });  
 
-  it("al ADMIN le muestra el menú Administración con Usuarios, Ubicaciones y Resumen de ventas", async () => {
+  it("al ADMIN le muestra el menú Administración con Panel, Usuarios, Ubicaciones y Reportes", async () => {
     guardarSesion("ADMIN", "Dueño Tienda");
     renderHeader();
 
     await userEvent.click(screen.getByRole("button", { name: "Administración" }));
 
+    expect(screen.getByRole("link", { name: "Panel" })).toHaveAttribute("href", "/admin/panel");
     expect(screen.getByRole("link", { name: "Usuarios" })).toHaveAttribute("href", "/admin");
     expect(screen.getByRole("link", { name: "Ubicaciones" })).toHaveAttribute("href", "/gestion/ubicaciones");
-    expect(screen.getByRole("link", { name: "Resumen de ventas" })).toHaveAttribute("href", "/reportes/ventas");
+    expect(screen.getByRole("link", { name: "Reportes" })).toHaveAttribute("href", "/reportes/ventas");
   });
 
   it("saluda con el primer nombre junto al título", () => {

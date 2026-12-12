@@ -118,14 +118,17 @@ function Header() {
 
             {tieneRol(sesion, "ADMIN") ? (
               <NavDropdown title="Administración" id="menu-administracion" menuVariant="dark">
-                <NavDropdown.Item as={NavLink} to="/admin">
+                <NavDropdown.Item as={NavLink} to="/admin/panel">
+                  Panel
+                </NavDropdown.Item>
+                <NavDropdown.Item as={NavLink} to="/admin" end>
                   Usuarios
                 </NavDropdown.Item>
                 <NavDropdown.Item as={NavLink} to="/gestion/ubicaciones">
                   Ubicaciones
                 </NavDropdown.Item>
                 <NavDropdown.Item as={NavLink} to="/reportes/ventas">
-                  Resumen de ventas
+                  Reportes
                 </NavDropdown.Item>
               </NavDropdown>
             ) : null}
