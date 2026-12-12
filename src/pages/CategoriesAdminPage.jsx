@@ -59,7 +59,7 @@ function CategoriesAdminPage() {
     <HomePageTemplate
       content={
         <div className="container my-4">
-          <h2 className="mb-1">Categorías</h2>
+          <h1 className="h2 mb-1">Categorías</h1>
           <p className="text-muted mb-4">
             Organizan el catálogo y su filtro. Para cambiar la categoría de un producto, edítalo en Inventario.
           </p>

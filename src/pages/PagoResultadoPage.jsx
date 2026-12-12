@@ -36,7 +36,7 @@ function PagoResultadoPage() {
     const resultado = RESULTADO[pedido.codigoPago];
     contenido = (
       <div className={"alert " + resultado.clase} role="status">
-        <h2 className="h4">{resultado.titulo}</h2>
+        <h1 className="h4">{resultado.titulo}</h1>
         <p className="mb-1">Pedido #{pedido.id} · {formatearPrecio(pedido.total)}</p>
         <p className="mb-0">{resultado.texto}</p>
       </div>

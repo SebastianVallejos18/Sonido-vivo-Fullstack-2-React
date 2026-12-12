@@ -98,28 +98,22 @@ function Header() {
               Mis pedidos
             </Nav.Link>
           ) : null}
-           {tieneRol(sesion, "ADMIN", "VENDEDOR") ? (
-              <Nav.Link as={NavLink} to="/gestion/productos">
+
+          {tieneRol(sesion, "ADMIN", "VENDEDOR") ? (
+            <NavDropdown title="Gestión" id="menu-gestion" menuVariant="dark">
+              <NavDropdown.Item as={NavLink} to="/gestion/productos">
                 Inventario
-              </Nav.Link>
-            ) : null}
-
-          {tieneRol(sesion, "ADMIN", "VENDEDOR") ? (
-            <Nav.Link as={NavLink} to="/gestion/stock-critico">
-              Stock crítico
-            </Nav.Link>
-          ) : null}
-
-          {tieneRol(sesion, "ADMIN", "VENDEDOR") ? (
-            <Nav.Link as={NavLink} to="/gestion/categorias">
-              Categorías
-            </Nav.Link>
-          ) : null}
-
-          {tieneRol(sesion, "ADMIN", "VENDEDOR") ? (
-            <Nav.Link as={NavLink} to="/vendedor/pedidos">
-              Pedidos
-            </Nav.Link>
+              </NavDropdown.Item>
+              <NavDropdown.Item as={NavLink} to="/gestion/stock-critico">
+                Stock crítico
+              </NavDropdown.Item>
+              <NavDropdown.Item as={NavLink} to="/gestion/categorias">
+                Categorías
+              </NavDropdown.Item>
+              <NavDropdown.Item as={NavLink} to="/vendedor/pedidos">
+                Pedidos
+              </NavDropdown.Item>
+            </NavDropdown>
           ) : null}
 
             {tieneRol(sesion, "ADMIN") ? (

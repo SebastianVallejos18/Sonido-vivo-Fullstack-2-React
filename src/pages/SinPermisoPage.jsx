@@ -6,7 +6,7 @@ function SinPermisoPage() {
     <HomePageTemplate
       content={
         <div className="container my-5 text-center">
-          <h2>Acceso restringido</h2>
+          <h1 className="h2">Acceso restringido</h1>
           <p className="text-muted">Tu cuenta no tiene permiso para ver esta página.</p>
           <Link to="/" className="btn btn-dark">Volver al inicio</Link>
         </div>

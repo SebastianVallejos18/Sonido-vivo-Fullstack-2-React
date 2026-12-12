@@ -75,7 +75,7 @@ function AdminPanelPage() {
     <HomePageTemplate
       content={
         <div className="container my-4">
-          <h2 className="mb-1">Panel de administración</h2>
+          <h1 className="h2 mb-1">Panel de administración</h1>
           <p className="text-muted mb-4">Resumen del negocio y accesos a cada sección.</p>
 
           {contenido}

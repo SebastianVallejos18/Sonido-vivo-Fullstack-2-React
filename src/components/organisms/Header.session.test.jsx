@@ -52,10 +52,20 @@ describe("Header según la sesión", () => {
     expect(screen.queryByRole("button", { name: "Administración" })).not.toBeInTheDocument();
   });
 
-  it.each(["VENDEDOR", "ADMIN"])("el %s tiene el enlace a Categorías", (rol) => {
+  it.each(["VENDEDOR", "ADMIN"])("el %s tiene el menú Gestión con Inventario, Stock crítico, Categorías y Pedidos", async (rol) => {
     guardarSesion(rol);
     renderHeader();
+    await userEvent.click(screen.getByRole("button", { name: "Gestión" }));
+    expect(screen.getByRole("link", { name: "Inventario" })).toHaveAttribute("href", "/gestion/productos");
+    expect(screen.getByRole("link", { name: "Stock crítico" })).toHaveAttribute("href", "/gestion/stock-critico");
     expect(screen.getByRole("link", { name: "Categorías" })).toHaveAttribute("href", "/gestion/categorias");
+    expect(screen.getByRole("link", { name: "Pedidos" })).toHaveAttribute("href", "/vendedor/pedidos");
+  });
+
+  it("no muestra Gestión a un CLIENTE", () => {
+    guardarSesion("CLIENTE");
+    renderHeader();
+    expect(screen.queryByRole("button", { name: "Gestión" })).not.toBeInTheDocument();
   });
 
   it.each(["CLIENTE", "VENDEDOR", "ADMIN"])("con sesión, el %s tiene el enlace Mi perfil", (rol) => {

@@ -59,6 +59,7 @@ function CatalogPage() {
     <HomePageTemplate
       content={
         <div className="container">
+          <h1 className="visually-hidden">Catálogo de productos</h1>
           <CategoryNav categorias={categoriasFiltradas} />
 
           <ProductFilters

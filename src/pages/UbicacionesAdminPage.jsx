@@ -87,7 +87,7 @@ function UbicacionesAdminPage() {
     <HomePageTemplate
       content={
         <div className="container my-4">
-          <h2 className="mb-1">Ubicaciones</h2>
+          <h1 className="h2 mb-1">Ubicaciones</h1>
           <p className="text-muted mb-4">
             Cambia la dirección de la tienda y administra los puntos de retiro que ven los clientes.
           </p>

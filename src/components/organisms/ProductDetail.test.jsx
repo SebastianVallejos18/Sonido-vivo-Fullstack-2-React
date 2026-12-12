@@ -29,7 +29,7 @@ function renderDetail(datos, onAdd) {
 describe('ProductDetail', () => {
   it('muestra el nombre del producto como título', () => {
     renderDetail(producto)
-    expect(screen.getByRole('heading', { level: 2, name: 'Guitarra Acústica Folk' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Guitarra Acústica Folk' })).toBeInTheDocument()
   })
 
   it('muestra la categoría, el precio y la descripción', () => {

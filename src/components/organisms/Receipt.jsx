@@ -16,7 +16,7 @@ function Receipt(props) {
             <p className="small text-muted mb-0">Tienda de instrumentos musicales · Viña del Mar, Chile</p>
           </div>
           <div className="text-end">
-            <h2 id="titulo-comprobante" className="h5 mb-0">Comprobante de compra</h2>
+            <h1 id="titulo-comprobante" className="h5 mb-0">Comprobante de compra</h1>
             <p className="mb-0">N° {numeroComprobante(pedido.id)}</p>
             <p className="small text-muted mb-0">{new Date(pedido.fecha).toLocaleString("es-CL")}</p>
           </div>

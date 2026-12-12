@@ -31,7 +31,7 @@ function StockCriticoPage() {
     <HomePageTemplate
       content={
         <div className="container my-4">
-          <h2 className="mb-1">Stock crítico</h2>
+          <h1 className="h2 mb-1">Stock crítico</h1>
           <p className="text-muted">
             Productos con stock igual o menor a su stock mínimo. Para reponer o cambiar el mínimo, edítalos en{" "}
             <Link to="/gestion/productos">Inventario</Link>.

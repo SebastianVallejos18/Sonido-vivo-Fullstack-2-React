@@ -55,7 +55,7 @@ function LoginForm() {
       <Row className="justify-content-center">
         <Col xs={12} md={8} lg={6} xl={5}>
           <div className="card shadow-sm p-4">
-            <h2 className="text-center mb-4">Inicio de sesión</h2>
+            <h1 className="h2 text-center mb-4">Inicio de sesión</h1>
 
             <Form onSubmit={handleSubmit} noValidate>
               <FormField

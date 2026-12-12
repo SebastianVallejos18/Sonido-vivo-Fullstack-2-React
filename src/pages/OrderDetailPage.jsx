@@ -50,7 +50,7 @@ function OrderDetailPage() {
   } else {
     contenido = (
       <div className="card shadow-sm p-4">
-        <h2 className="h4 mb-3">Pedido #{pedido.id}</h2>
+        <h1 className="h4 mb-3">Pedido #{pedido.id}</h1>
         <p className="mb-1">Cliente: {pedido.cliente} ({pedido.correo})</p>
         <p className="mb-1">Teléfono: {pedido.telefono}</p>
         <p className="mb-1">

@@ -36,7 +36,7 @@ function OrdersPanelPage() {
     <HomePageTemplate
       content={
         <div className="container my-4">
-          <h2 className="mb-1">Gestión de pedidos</h2>
+          <h1 className="h2 mb-1">Gestión de pedidos</h1>
           <p className="text-muted mb-4">Revisa los pedidos de los clientes y actualiza su estado.</p>
 
           {error ? <div className="alert alert-danger" role="alert">{error}</div> : null}

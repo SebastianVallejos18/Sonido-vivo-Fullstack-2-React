@@ -55,7 +55,7 @@ function ProfilePage() {
     <HomePageTemplate
       content={
         <div className="container my-4" style={{ maxWidth: "40rem" }}>
-          <h2 className="mb-3">Mi perfil</h2>
+          <h1 className="h2 mb-3">Mi perfil</h1>
           {contenido}
         </div>
       }

@@ -67,7 +67,7 @@ function CheckoutPage() {
   } else if (items.length === 0) {
     contenido = (
       <section className="container text-center my-5">
-        <h2 className="mb-3">No hay productos para confirmar</h2>
+        <h1 className="h2 mb-3">No hay productos para confirmar</h1>
         <p className="mb-4">
           Agrega productos a tu carrito antes de confirmar un pedido.
         </p>
@@ -79,7 +79,7 @@ function CheckoutPage() {
   } else {
     contenido = (
       <div className="container my-4">
-        <h2 className="mb-4">Confirmar pedido</h2>
+        <h1 className="h2 mb-4">Confirmar pedido</h1>
         {error ? (
           <div className="alert alert-danger" role="alert">{error}</div>
         ) : null}

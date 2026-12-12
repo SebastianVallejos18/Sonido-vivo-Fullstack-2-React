@@ -41,7 +41,7 @@ function VentasPage() {
     <HomePageTemplate
       content={
         <div className="container my-4">
-          <h2 className="mb-1">Resumen de ventas</h2>
+          <h1 className="h2 mb-1">Resumen de ventas</h1>
           <p className="text-muted mb-4">
             Pedidos, montos y productos más vendidos en el período que elijas (últimos 30 días por defecto).
           </p>
