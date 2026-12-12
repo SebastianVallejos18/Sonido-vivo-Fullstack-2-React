@@ -18,6 +18,7 @@ import OrderDetailPage from "./pages/OrderDetailPage";
 import OrdersPanelPage from "./pages/OrdersPanelPage";
 import ProductsAdminPage from "./pages/ProductsAdminPage";
 import UbicacionesAdminPage from "./pages/UbicacionesAdminPage";
+import PagoResultadoPage from "./pages/PagoResultadoPage";
 import VentasPage from "./pages/VentasPage";
 
 function App() {
@@ -37,7 +38,8 @@ function App() {
         <Route path="/ofertas" element={<RutaProtegida pagina={<OffersPage />} />} />
         <Route path="/admin" element={<RutaProtegida roles={["ADMIN"]} pagina={<AdminUsersPage />} />} />
         <Route path="/confirmacion" element={<RutaProtegida roles={["CLIENTE"]} pagina={<CheckoutPage />} />} />
-        <Route path="/mis-pedidos" element={<RutaProtegida roles={["CLIENTE"]} pagina={<MyOrdersPage />} />} />
+        <Route path="/mis-pedidos" element={<RutaProtegida roles={["CLIENTE"]} pagina={<MyOrdersPage />} />} / >
+        <Route  path="/pago/resultado"element={<RutaProtegida roles={["CLIENTE"]} pagina={<PagoResultadoPage />} />} />
         <Route path="/pedidos/:id" element={<RutaProtegida pagina={<OrderDetailPage />} />} />
         <Route path="/vendedor/pedidos" element={<RutaProtegida roles={["ADMIN", "VENDEDOR"]} pagina={<OrdersPanelPage />} />} />
          <Route

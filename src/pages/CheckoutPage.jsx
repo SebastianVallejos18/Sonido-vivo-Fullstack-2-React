@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import HomePageTemplate from "../components/templates/HomePageTemplate";
 import { obtenerCarrito, vaciarCarrito } from "../services/carritoService";
-import { crearPedido } from "../services/pedidosService";
+import { crearPedido, crearPago, irAlPago } from "../services/pedidosService";
 import { calcularTotal } from "../utils/precios";
 import OrderForm from "../components/organisms/OrderForm";
 import OrderSuccess from "../components/molecules/OrderSuccess";
@@ -25,21 +25,37 @@ function CheckoutPage() {
       .catch(() => setUbicaciones([]));
   }, []);
 
-  // El pedido se crea en la API; si falla (ej: sin stock), el carrito no se toca
+    // 1) El pedido se crea en la API (reserva el stock); si falla (ej: sin stock), el carrito no se toca.
+  // 2) Se pide el cobro y se va a pagar a Mercado Pago.
   async function handleSubmit(datos) {
+    let nuevoPedido;
     try {
-      const nuevoPedido = await crearPedido(datos, items);
+      nuevoPedido = await crearPedido(datos, items);
       vaciarCarrito();
-      setPedido(nuevoPedido);
     } catch (e) {
       setError(e.response ? obtenerMensajeError(e) : e.message);
+      return;
+    }
+    try {
+      irAlPago(await crearPago(nuevoPedido.id));
+    } catch {
+      // El pedido quedó guardado: se puede pagar después desde su detalle
+      setPedido(nuevoPedido);
+      setError("No se pudo abrir Mercado Pago. Tu pedido quedó reservado: puedes pagarlo desde Mis pedidos.");
     }
   }
 
   let contenido;
 
-  if (pedido) {
-    contenido = <OrderSuccess pedido={pedido} />;
+    if (pedido) {
+    contenido = (
+      <>
+        {error ? (
+          <div className="container mt-4 alert alert-warning" role="alert">{error}</div>
+        ) : null}
+        <OrderSuccess pedido={pedido} />
+      </>
+    );
   } else if (items.length === 0) {
     contenido = (
       <section className="container text-center my-5">

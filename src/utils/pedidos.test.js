@@ -1,4 +1,4 @@
-import { textoEstado, siguienteEstado, itemsParaApi, revisarStock } from './pedidos'
+import { textoEstado, siguienteEstado, itemsParaApi, revisarStock, textoPago  } from './pedidos'
 
 describe('utils de pedidos', () => {
   it('textoEstado traduce el código de la API a texto', () => {
@@ -51,5 +51,18 @@ describe('revisarStock', () => {
       '"Borrado" ya no está disponible. Quítalo del carrito.',
       '"Antiguo" ya no está disponible. Quítalo del carrito.',
     ])
+  })
+})
+
+describe('estado del pago y pedidos anulados', () => {
+  it('textoPago traduce los estados del pago', () => {
+    expect(textoPago('PENDIENTE')).toBe('Pendiente de pago')
+    expect(textoPago('APROBADO')).toBe('Pagado')
+    expect(textoPago('RECHAZADO')).toBe('Pago rechazado')
+  })
+
+  it('un pedido ANULADO se muestra como "Anulado" y ya no avanza', () => {
+    expect(textoEstado('ANULADO')).toBe('Anulado')
+    expect(siguienteEstado('ANULADO')).toBeNull()
   })
 })

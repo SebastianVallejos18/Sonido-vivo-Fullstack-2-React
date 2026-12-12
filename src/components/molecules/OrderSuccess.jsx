@@ -17,6 +17,7 @@ function OrderSuccess(props) {
             <h2 className="mb-3">¡Pedido confirmado!</h2>
             <p className="mb-1">Número de pedido: #{props.pedido.id}</p>
             <p className="mb-1">Estado: {props.pedido.estado}</p>
+            <p className="mb-1">Pago: {props.pedido.pago}</p>
             <p className="mb-1">
               {esDespacho
                 ? "Despacho a: " + props.pedido.direccion

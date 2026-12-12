@@ -1,5 +1,5 @@
 import { api } from './api'
-import { crearPedido, obtenerPedidos, obtenerPedido, cambiarEstado, obtenerResumenVentas } from './pedidosService'
+import { crearPedido, obtenerPedidos, obtenerPedido, cambiarEstado, obtenerResumenVentas, crearPago, confirmarPago, verificarPago} from './pedidosService'
 
 vi.mock('./api', () => ({ api: { get: vi.fn(), post: vi.fn(), patch: vi.fn() } }))
 
@@ -99,3 +99,31 @@ describe('pedidosService (API con Axios)', () => {
   })
 })
 
+  it('crearPago hace POST /pagos/preferencia y devuelve el link de Mercado Pago', async () => {
+    api.post.mockResolvedValue({ data: { preferencia_id: 'pref-1', init_point: 'https://www.mercadopago.cl/checkout?pref_id=pref-1' } })
+
+    const link = await crearPago(7)
+
+    expect(api.post).toHaveBeenCalledWith('/pagos/preferencia', { pedido_id: 7 })
+    expect(link).toBe('https://www.mercadopago.cl/checkout?pref_id=pref-1')
+  })
+
+  it('verificarPago hace POST /pagos/verificar con el id del pedido', async () => {
+    api.post.mockResolvedValue({ data: { ...pedidoApi, estado_pago: 'APROBADO' } })
+
+    const pedido = await verificarPago(7)
+
+    expect(api.post).toHaveBeenCalledWith('/pagos/verificar', { pedido_id: 7 })
+    expect(pedido.codigoPago).toBe('APROBADO')
+  })
+
+
+
+  it('confirmarPago hace POST /pagos/confirmar y trae el estado del pago', async () => {
+    api.post.mockResolvedValue({ data: { ...pedidoApi, estado_pago: 'APROBADO' } })
+
+    const pedido = await confirmarPago('123456')
+
+    expect(api.post).toHaveBeenCalledWith('/pagos/confirmar', { pago_id: '123456' })
+    expect(pedido).toMatchObject({ id: 7, codigoPago: 'APROBADO', pago: 'Pagado' })
+  })
