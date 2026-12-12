@@ -101,7 +101,10 @@ function OrderDetailPage() {
           ))}
         </ul>
 
-        <p className="h5 mb-4">Total: {formatearPrecio(pedido.total)}</p>
+        <p className="h5 mb-3">Total: {formatearPrecio(pedido.total)}</p>
+        <Link to={"/pedidos/" + pedido.id + "/comprobante"} className="btn btn-outline-primary mb-4">
+          Ver comprobante
+        </Link>
 
         <OrderHistory historial={pedido.historial} />
       </div>

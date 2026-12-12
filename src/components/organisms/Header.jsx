@@ -47,7 +47,7 @@ function Header() {
   }
 
   return (
-    <Navbar expand="xl" bg="dark" variant="dark">
+    <Navbar expand="xl" bg="dark" variant="dark" className="d-print-none">
       <Container>
         <div className="d-flex align-items-center">
           {tieneRol(sesion, "ADMIN", "VENDEDOR") ? <RolBadge rol={sesion.usuario.rol} elevado={true} /> : null}

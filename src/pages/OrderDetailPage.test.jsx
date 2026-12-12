@@ -153,4 +153,12 @@ function guardarSesion(rol) {
     expect(screen.getByRole('heading', { name: 'Historial del pedido' })).toBeInTheDocument()
     expect(screen.getAllByRole('listitem').some((li) => li.textContent.includes('Vendedor'))).toBe(true)
   })
+
+  it('tiene el enlace al comprobante del pedido', async () => {
+    guardarSesion('CLIENTE')
+    obtenerPedido.mockResolvedValue(pendiente)
+    renderPage('/pedidos/9')
+
+    expect(await screen.findByRole('link', { name: 'Ver comprobante' })).toHaveAttribute('href', '/pedidos/9/comprobante')
+  })
 })

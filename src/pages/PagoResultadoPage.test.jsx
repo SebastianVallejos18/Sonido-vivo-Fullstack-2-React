@@ -27,6 +27,7 @@ describe('PagoResultadoPage (vuelta desde Mercado Pago)', () => {
     expect(await screen.findByRole('heading', { name: '¡Pago aprobado!' })).toBeInTheDocument()
     expect(confirmarPago).toHaveBeenCalledWith('123456')
     expect(screen.getByText('Pedido #12 · $129.990')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Ver comprobante' })).toHaveAttribute('href', '/pedidos/12/comprobante')
   })
 
   it('con pago rechazado: avisa que el pedido se anuló y el stock volvió', async () => {

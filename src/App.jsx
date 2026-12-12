@@ -24,6 +24,7 @@ import StockCriticoPage from "./pages/StockCriticoPage";
 import AdminPanelPage from "./pages/AdminPanelPage";
 import UserOrdersPage from "./pages/UserOrdersPage";
 import ProfilePage from "./pages/ProfilePage";
+import ReceiptPage from "./pages/ReceiptPage";
 
 function App() {
   return (
@@ -45,6 +46,7 @@ function App() {
         <Route path="/mis-pedidos" element={<RutaProtegida roles={["CLIENTE"]} pagina={<MyOrdersPage />} />} / >
         <Route  path="/pago/resultado"element={<RutaProtegida roles={["CLIENTE"]} pagina={<PagoResultadoPage />} />} />
         <Route path="/pedidos/:id" element={<RutaProtegida pagina={<OrderDetailPage />} />} />
+        <Route path="/pedidos/:id/comprobante" element={<RutaProtegida pagina={<ReceiptPage />} />} />
         <Route path="/vendedor/pedidos" element={<RutaProtegida roles={["ADMIN", "VENDEDOR"]} pagina={<OrdersPanelPage />} />} />
          <Route
           path="/gestion/productos"

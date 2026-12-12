@@ -48,6 +48,11 @@ function PagoResultadoPage() {
       content={
         <div className="container my-4">
           {contenido}
+          {pedido && pedido.codigoPago === "APROBADO" ? (
+            <Link to={"/pedidos/" + pedido.id + "/comprobante"} className="btn btn-success mt-2 me-2">
+              Ver comprobante
+            </Link>
+          ) : null}
           <Link to="/mis-pedidos" className="btn btn-primary mt-2">Ver mis pedidos</Link>
         </div>
       }
