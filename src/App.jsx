@@ -26,6 +26,9 @@ import UserOrdersPage from "./pages/UserOrdersPage";
 import ProfilePage from "./pages/ProfilePage";
 import ReceiptPage from "./pages/ReceiptPage";
 import CategoriesAdminPage from "./pages/CategoriesAdminPage";
+import NosotrosPage from "./pages/NosotrosPage";
+import BlogPage from "./pages/BlogPage";
+import BlogPostPage from "./pages/BlogPostPage";
 
 function App() {
   return (
@@ -39,6 +42,9 @@ function App() {
 
         <Route path="/contact" element={<RutaProtegida pagina={<ContactPage />} />} />
         <Route path="/perfil" element={<RutaProtegida pagina={<ProfilePage />} />} />
+        <Route path="/nosotros" element={<RutaProtegida pagina={<NosotrosPage />} />} />
+        <Route path="/blog" element={<RutaProtegida pagina={<BlogPage />} />} />
+        <Route path="/blog/:slug" element={<RutaProtegida pagina={<BlogPostPage />} />} />
         <Route path="/carrito" element={<RutaProtegida pagina={<CartPage />} />} />
         <Route path="/producto/:slug" element={<RutaProtegida pagina={<ProductDetailPage />} />} />
         <Route path="/ofertas" element={<RutaProtegida pagina={<OffersPage />} />} />
