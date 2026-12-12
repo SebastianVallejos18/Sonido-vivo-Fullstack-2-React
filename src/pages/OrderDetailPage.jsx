@@ -5,6 +5,7 @@ import { obtenerMensajeError, obtenerSesion } from "../services/authService";
 import { formatearPrecio } from "../utils/precios";
 import { urlComoLlegar } from "../utils/ubicaciones";
 import MapaTienda from "../components/organisms/MapaTienda";
+import OrderHistory from "../components/organisms/OrderHistory";
 import { obtenerPedido, crearPago, irAlPago, verificarPago } from "../services/pedidosService";
 
 // Detalle de un pedido. Si un cliente abre uno ajeno, la API responde 403.
@@ -57,6 +58,11 @@ function OrderDetailPage() {
         </p>
        <p className="mb-1">Estado: {pedido.estado}</p>
        <p className="mb-3">Pago: {pedido.pago}</p>
+        {pedido.codigoSeguimiento ? (
+          <p className="mb-3">
+            Código de seguimiento: <strong>{pedido.codigoSeguimiento}</strong>
+          </p>
+        ) : null}
         {sesion?.usuario.rol === "CLIENTE" && pedido.codigoPago === "PENDIENTE" ? (
           <div className="mb-3">
             {errorPago ? <div className="alert alert-danger" role="alert">{errorPago}</div> : null}
@@ -95,7 +101,9 @@ function OrderDetailPage() {
           ))}
         </ul>
 
-        <p className="h5">Total: {formatearPrecio(pedido.total)}</p>
+        <p className="h5 mb-4">Total: {formatearPrecio(pedido.total)}</p>
+
+        <OrderHistory historial={pedido.historial} />
       </div>
     );
   }

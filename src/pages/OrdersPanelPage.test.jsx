@@ -23,14 +23,15 @@ describe('OrdersPanelPage', () => {
     expect(await screen.findByText('Ana')).toBeInTheDocument()
   })
 
-  it('avanza el estado de un pedido y actualiza la fila', async () => {
+  it('avanza el estado de un pedido (con su código de seguimiento) y actualiza la fila', async () => {
     const user = userEvent.setup()
     cambiarEstado.mockResolvedValue({ ...pedido, codigoEstado: 'DESPACHADO', estado: 'Despachado' })
     renderPage()
 
-    await user.click(await screen.findByRole('button', { name: 'Marcar pedido 1 como Despachado' }))
+    await user.type(await screen.findByLabelText('Código de seguimiento del pedido 1'), 'CX-12345678')
+    await user.click(screen.getByRole('button', { name: 'Marcar pedido 1 como Despachado' }))
 
-    expect(cambiarEstado).toHaveBeenCalledWith(1, 'DESPACHADO')
+    expect(cambiarEstado).toHaveBeenCalledWith(1, 'DESPACHADO', 'CX-12345678')
     expect(await screen.findByRole('status')).toHaveTextContent('Pedido #1 marcado como Despachado.')
     expect(screen.getByRole('button', { name: 'Marcar pedido 1 como Entregado' })).toBeInTheDocument()
   })

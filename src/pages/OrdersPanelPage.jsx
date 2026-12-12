@@ -19,9 +19,9 @@ function OrdersPanelPage() {
       .finally(() => setCargando(false));
   }, []);
 
-  async function handleAvanzar(pedido, siguiente) {
+  async function handleAvanzar(pedido, siguiente, codigoSeguimiento) {
     try {
-      const actualizado = await cambiarEstado(pedido.id, siguiente);
+      const actualizado = await cambiarEstado(pedido.id, siguiente, codigoSeguimiento);
       // Reemplaza solo el pedido que cambió
       setPedidos(pedidos.map((p) => (p.id === actualizado.id ? actualizado : p)));
       setAviso("Pedido #" + pedido.id + " marcado como " + textoEstado(siguiente) + ".");

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import RolBadge from "../atoms/RolBadge";
 
 function UserTable(props) {
@@ -42,6 +43,15 @@ function UserTable(props) {
                   >
                     Editar
                   </button>
+
+                  <Link
+                    to={"/admin/usuarios/" + usuario.id + "/pedidos"}
+                    className="btn btn-outline-secondary btn-sm"
+                    aria-label={"Ver pedidos de " + usuario.nombre}
+                  >
+                    Pedidos
+                  </Link>
+
                   <button
                     type="button"
                     className={

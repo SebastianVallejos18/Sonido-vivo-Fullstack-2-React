@@ -58,6 +58,19 @@ describe('OrderTable', () => {
     expect(screen.getAllByRole('button')).toHaveLength(1) // el entregado no tiene botón
 
     await user.click(screen.getByRole('button', { name: 'Marcar pedido 1 como Despachado' }))
-    expect(fakeAvanzar).toHaveBeenCalledWith(pedidos[0], 'DESPACHADO')
+    // Sin código de seguimiento escrito, se envía vacío (es opcional)
+    expect(fakeAvanzar).toHaveBeenCalledWith(pedidos[0], 'DESPACHADO', '')
+  })
+
+  it('pide el código de seguimiento solo al despachar un pedido con despacho', () => {
+    renderTabla({
+      mostrarCliente: true,
+      onAvanzar: vi.fn(),
+      pedidos: [
+        { ...pedidos[0], id: 7, metodo: 'retiro' },
+        { ...pedidos[0], id: 8, codigoEstado: 'DESPACHADO', estado: 'Despachado' },
+      ],
+    })
+    expect(screen.queryByLabelText(/Código de seguimiento/)).not.toBeInTheDocument()
   })
 })

@@ -22,6 +22,7 @@ import PagoResultadoPage from "./pages/PagoResultadoPage";
 import VentasPage from "./pages/VentasPage";
 import StockCriticoPage from "./pages/StockCriticoPage";
 import AdminPanelPage from "./pages/AdminPanelPage";
+import UserOrdersPage from "./pages/UserOrdersPage";
 
 function App() {
   return (
@@ -46,6 +47,10 @@ function App() {
          <Route
           path="/gestion/productos"
           element={<RutaProtegida roles={["ADMIN", "VENDEDOR"]} pagina={<ProductsAdminPage />} />}
+        />
+        <Route
+          path="/admin/usuarios/:id/pedidos"
+          element={<RutaProtegida roles={["ADMIN"]} pagina={<UserOrdersPage />} />}
         />
         <Route
           path="/admin/panel"
