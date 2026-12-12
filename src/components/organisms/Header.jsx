@@ -132,6 +132,13 @@ function Header() {
                 </NavDropdown.Item>
               </NavDropdown>
             ) : null}
+
+            {sesion ? (
+              <Nav.Link as={NavLink} to="/perfil" className="text-nowrap">
+                Mi perfil
+              </Nav.Link>
+            ) : null}
+
             {sesion ? (
               <Nav.Link as="button" type="button" className="text-nowrap" onClick={handleCerrarSesion}>
                 Cerrar sesión

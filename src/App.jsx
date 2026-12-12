@@ -23,6 +23,7 @@ import VentasPage from "./pages/VentasPage";
 import StockCriticoPage from "./pages/StockCriticoPage";
 import AdminPanelPage from "./pages/AdminPanelPage";
 import UserOrdersPage from "./pages/UserOrdersPage";
+import ProfilePage from "./pages/ProfilePage";
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
         <Route path="/register" element={<RegisterPage/>} />
 
         <Route path="/contact" element={<RutaProtegida pagina={<ContactPage />} />} />
+        <Route path="/perfil" element={<RutaProtegida pagina={<ProfilePage />} />} />
         <Route path="/carrito" element={<RutaProtegida pagina={<CartPage />} />} />
         <Route path="/producto/:slug" element={<RutaProtegida pagina={<ProductDetailPage />} />} />
         <Route path="/ofertas" element={<RutaProtegida pagina={<OffersPage />} />} />

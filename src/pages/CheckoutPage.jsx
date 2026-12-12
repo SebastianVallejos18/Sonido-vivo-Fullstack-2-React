@@ -7,7 +7,7 @@ import { calcularTotal } from "../utils/precios";
 import OrderForm from "../components/organisms/OrderForm";
 import OrderSuccess from "../components/molecules/OrderSuccess";
 import OrderSummary from "../components/molecules/OrderSummary";
-import { obtenerSesion, obtenerMensajeError } from "../services/authService";
+import { obtenerSesion, obtenerMensajeError, obtenerPerfil } from "../services/authService";
 import { obtenerUbicaciones } from "../services/ubicacionesService";
 
 function CheckoutPage() {
@@ -16,6 +16,14 @@ function CheckoutPage() {
   const [error, setError] = useState("");
   const [ubicaciones, setUbicaciones] = useState([]);
   const sesion = obtenerSesion();
+
+  // Teléfono y dirección guardados en el perfil, para no escribirlos en cada compra
+  const [perfil, setPerfil] = useState(null);
+  useEffect(() => {
+    obtenerPerfil()
+      .then((datos) => setPerfil(datos))
+      .catch(() => setPerfil(null));
+  }, []);
 
   // Tienda y puntos de retiro para la opción "Retiro en tienda".
   // Si fallan, igual se puede comprar con despacho.
@@ -82,6 +90,8 @@ function CheckoutPage() {
               ubicaciones={ubicaciones}
               nombre={sesion ? sesion.usuario.nombre : ""}
               correo={sesion ? sesion.usuario.email : ""}
+              telefono={perfil ? perfil.telefono : ""}
+              direccion={perfil ? perfil.direccion : ""}
             />
           </div>
           <div className="col-12 col-lg-5">

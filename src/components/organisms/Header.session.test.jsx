@@ -52,6 +52,12 @@ describe("Header según la sesión", () => {
     expect(screen.queryByRole("button", { name: "Administración" })).not.toBeInTheDocument();
   });
 
+  it.each(["CLIENTE", "VENDEDOR", "ADMIN"])("con sesión, el %s tiene el enlace Mi perfil", (rol) => {
+    guardarSesion(rol);
+    renderHeader();
+    expect(screen.getByRole("link", { name: "Mi perfil" })).toHaveAttribute("href", "/perfil");
+  });
+
   it("cerrar sesión vuelve a mostrar Iniciar sesión", async () => {
     guardarSesion("ADMIN");
     renderHeader();

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Form } from "react-bootstrap";
 import FormField from "../molecules/FormField";
 import Button from "../atoms/Button";
@@ -8,18 +8,28 @@ import MapaTienda from "./MapaTienda";
 function OrderForm(props) {
   const ubicaciones = props.ubicaciones || [];
 
-  // Si hay sesión, nombre y correo vienen llenos con los datos de la cuenta
+  // Si hay sesión, vienen llenos con los datos de la cuenta (teléfono y dirección, desde el perfil)
   const [formData, setFormData] = useState({
     nombre: props.nombre || "",
     correo: props.correo || "",
-    telefono: "",
+    telefono: props.telefono || "",
     metodo: "despacho",
-    direccion: "",
+    direccion: props.direccion || "",
     ubicacionRetiro: "", // id de la ubicación elegida, como texto (valor del radio)
   });
 
   const [errors, setErrors] = useState({});
   const [enviado, setEnviado] = useState(false);
+
+  // El perfil llega después de abrir la página: completa teléfono y dirección
+  // solo si el usuario aún no escribió nada en esos campos
+  useEffect(() => {
+    setFormData((actual) => ({
+      ...actual,
+      telefono: actual.telefono || props.telefono || "",
+      direccion: actual.direccion || props.direccion || "",
+    }));
+  }, [props.telefono, props.direccion]);
 
   function handleChange(e) {
     setFormData({
