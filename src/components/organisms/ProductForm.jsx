@@ -11,15 +11,22 @@ function ProductForm(props) {
   const [formData, setFormData] = useState(
     editando
       ? {
+          codigo: props.producto.codigo,
           nombre: props.producto.nombre,
+          marca: props.producto.marca,
+          modelo: props.producto.modelo,
           descripcion: props.producto.descripcion,
           precio: String(props.producto.precio),
           stock: String(props.producto.stock),
+          stockMinimo: String(props.producto.stockMinimo),
           descuento: String(props.producto.descuento),
           categoria: props.producto.categoria,
           imagen: props.producto.imagen,
         }
-      : { nombre: "", descripcion: "", precio: "", stock: "", descuento: "0", categoria: "", imagen: imagenes[0] }
+      : {
+          codigo: "", nombre: "", marca: "", modelo: "", descripcion: "", precio: "", stock: "",
+          stockMinimo: "3", descuento: "0", categoria: "", imagen: imagenes[0],
+        }
   );
 
   const [errors, setErrors] = useState({});
@@ -56,6 +63,40 @@ function ProductForm(props) {
           autoComplete="off"
           error={errors.nombre}
         />
+
+        <div className="row">
+          <div className="col-12 col-md-4">
+            <FormField
+              id="codigo"
+              label="Código"
+              placeholder="Ej: GA001"
+              value={formData.codigo}
+              onChange={handleChange}
+              autoComplete="off"
+              error={errors.codigo}
+            />
+          </div>
+          <div className="col-6 col-md-4">
+            <FormField
+              id="marca"
+              label="Marca"
+              placeholder="Ej: Yamaha"
+              value={formData.marca}
+              onChange={handleChange}
+              autoComplete="off"
+            />
+          </div>
+          <div className="col-6 col-md-4">
+            <FormField
+              id="modelo"
+              label="Modelo"
+              placeholder="Ej: F310"
+              value={formData.modelo}
+              onChange={handleChange}
+              autoComplete="off"
+            />
+          </div>
+        </div>
 
         <FormField
           id="descripcion"
@@ -101,6 +142,16 @@ function ProductForm(props) {
             />
           </div>
         </div>
+
+        <FormField
+          id="stockMinimo"
+          label="Stock mínimo (alerta de stock crítico)"
+          type="number"
+          placeholder="Ej: 3"
+          value={formData.stockMinimo}
+          onChange={handleChange}
+          error={errors.stockMinimo}
+        />
 
         <FormField
           id="descuento"

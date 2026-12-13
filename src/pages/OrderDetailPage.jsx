@@ -5,6 +5,7 @@ import { obtenerMensajeError, obtenerSesion } from "../services/authService";
 import { formatearPrecio } from "../utils/precios";
 import { urlComoLlegar } from "../utils/ubicaciones";
 import MapaTienda from "../components/organisms/MapaTienda";
+import OrderHistory from "../components/organisms/OrderHistory";
 import { obtenerPedido, crearPago, irAlPago, verificarPago } from "../services/pedidosService";
 
 // Detalle de un pedido. Si un cliente abre uno ajeno, la API responde 403.
@@ -49,7 +50,7 @@ function OrderDetailPage() {
   } else {
     contenido = (
       <div className="card shadow-sm p-4">
-        <h2 className="h4 mb-3">Pedido #{pedido.id}</h2>
+        <h1 className="h4 mb-3">Pedido #{pedido.id}</h1>
         <p className="mb-1">Cliente: {pedido.cliente} ({pedido.correo})</p>
         <p className="mb-1">Teléfono: {pedido.telefono}</p>
         <p className="mb-1">
@@ -57,6 +58,11 @@ function OrderDetailPage() {
         </p>
        <p className="mb-1">Estado: {pedido.estado}</p>
        <p className="mb-3">Pago: {pedido.pago}</p>
+        {pedido.codigoSeguimiento ? (
+          <p className="mb-3">
+            Código de seguimiento: <strong>{pedido.codigoSeguimiento}</strong>
+          </p>
+        ) : null}
         {sesion?.usuario.rol === "CLIENTE" && pedido.codigoPago === "PENDIENTE" ? (
           <div className="mb-3">
             {errorPago ? <div className="alert alert-danger" role="alert">{errorPago}</div> : null}
@@ -95,7 +101,12 @@ function OrderDetailPage() {
           ))}
         </ul>
 
-        <p className="h5">Total: {formatearPrecio(pedido.total)}</p>
+        <p className="h5 mb-3">Total: {formatearPrecio(pedido.total)}</p>
+        <Link to={"/pedidos/" + pedido.id + "/comprobante"} className="btn btn-outline-primary mb-4">
+          Ver comprobante
+        </Link>
+
+        <OrderHistory historial={pedido.historial} />
       </div>
     );
   }

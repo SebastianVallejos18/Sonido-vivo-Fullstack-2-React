@@ -7,7 +7,7 @@ function CartList(props) {
   if (props.items.length === 0) {
     return (
       <section className="container text-center my-5">
-        <h2 className="mb-3">Tu carrito está vacío</h2>
+        <h1 className="h2 mb-3">Tu carrito está vacío</h1>
         <p className="mb-4">Agrega productos desde el catálogo para comenzar tu pedido.</p>
         <Link to="/catalogo" className="btn btn-primary">
           Ver productos
@@ -23,7 +23,7 @@ function CartList(props) {
 
   return (
     <section className="container my-4">
-      <h2 className="mb-4">Mi carrito</h2>
+      <h1 className="h2 mb-4">Mi carrito</h1>
       {props.errores && props.errores.length > 0 ? (
         <div className="alert alert-warning" role="alert">
           <ul className="mb-0">

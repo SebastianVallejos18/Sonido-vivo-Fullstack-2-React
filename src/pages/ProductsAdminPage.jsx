@@ -90,7 +90,7 @@ function ProductsAdminPage() {
     <HomePageTemplate
       content={
         <div className="container my-4">
-          <h2 className="mb-1">Inventario</h2>
+          <h1 className="h2 mb-1">Inventario</h1>
           <p className="text-muted mb-4">
             Crea productos, edita sus datos y actualiza el stock.
           </p>

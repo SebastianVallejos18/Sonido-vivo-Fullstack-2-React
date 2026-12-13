@@ -1,5 +1,5 @@
 import { api } from './api'
-import { crearPedido, obtenerPedidos, obtenerPedido, cambiarEstado, obtenerResumenVentas, crearPago, confirmarPago, verificarPago} from './pedidosService'
+import { crearPedido, obtenerPedidos, obtenerPedido, cambiarEstado, obtenerResumenVentas, crearPago, confirmarPago, verificarPago, obtenerPedidosDeUsuario} from './pedidosService'
 
 vi.mock('./api', () => ({ api: { get: vi.fn(), post: vi.fn(), patch: vi.fn() } }))
 
@@ -85,6 +85,45 @@ describe('pedidosService (API con Axios)', () => {
 
     expect(api.patch).toHaveBeenCalledWith('/pedidos/7/estado', { estado: 'DESPACHADO' })
     expect(pedido.estado).toBe('Despachado')
+  })
+
+  it('cambiarEstado envía el código de seguimiento solo si se escribió', async () => {
+    api.patch.mockResolvedValue({ data: { ...pedidoApi, estado: 'DESPACHADO', codigo_seguimiento: 'CX-1234' } })
+
+    const pedido = await cambiarEstado(7, 'DESPACHADO', ' CX-1234 ')
+    await cambiarEstado(7, 'DESPACHADO', '  ')
+
+    expect(api.patch.mock.calls[0][1]).toEqual({ estado: 'DESPACHADO', codigo_seguimiento: 'CX-1234' })
+    expect(api.patch.mock.calls[1][1]).toEqual({ estado: 'DESPACHADO' })
+    expect(pedido.codigoSeguimiento).toBe('CX-1234')
+  })
+
+  it('el detalle trae el historial de estados con texto, fecha y quién lo cambió', async () => {
+    api.get.mockResolvedValue({
+      data: {
+        ...pedidoApi,
+        historial: [
+          { estado: 'EN_PREPARACION', detalle: 'Pedido creado', usuario: 'Ana', creado_en: '2026-11-27T04:41:36Z' },
+          { estado: 'ANULADO', detalle: null, usuario: null, creado_en: '2026-11-28T10:00:00Z' },
+        ],
+      },
+    })
+
+    const pedido = await obtenerPedido(7)
+
+    expect(pedido.historial).toEqual([
+      { estado: 'En preparación', codigoEstado: 'EN_PREPARACION', fecha: '2026-11-27T04:41:36Z', usuario: 'Ana', detalle: 'Pedido creado' },
+      { estado: 'Anulado', codigoEstado: 'ANULADO', fecha: '2026-11-28T10:00:00Z', usuario: 'Sistema', detalle: '' },
+    ])
+  })
+
+  it('obtenerPedidosDeUsuario pide GET /pedidos?usuario_id=', async () => {
+    api.get.mockResolvedValue({ data: [pedidoApi] })
+
+    const pedidos = await obtenerPedidosDeUsuario('3')
+
+    expect(api.get).toHaveBeenCalledWith('/pedidos', { params: { usuario_id: '3' } })
+    expect(pedidos[0].id).toBe(7)
   })
 
   it('obtenerResumenVentas pide GET /pedidos/resumen con el período', async () => {

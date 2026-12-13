@@ -1,5 +1,5 @@
 
-import { validarPedido, validarUsuario, validarProducto, validarUbicacion, validarFiltroVentas } from './validaciones'
+import { validarPedido, validarUsuario, validarProducto, validarUbicacion, validarFiltroVentas, validarPerfil } from './validaciones'
 const datosValidos = {
   nombre: 'Juan Pérez',
   correo: 'juan@correo.com',
@@ -115,9 +115,16 @@ describe('validarUsuario', () => {
 describe('validarProducto', () => {
   const categorias = ['Guitarras Acústicas', 'Bajos Eléctricos']
   const valido = {
-    nombre: 'Ukelele Soprano', descripcion: '', precio: '49990', stock: '5',
-    descuento: '0', categoria: 'Guitarras Acústicas', imagen: '/guitarra.jpeg',
+    codigo: '', nombre: 'Ukelele Soprano', marca: '', modelo: '', descripcion: '', precio: '49990', stock: '5',
+    stockMinimo: '3', descuento: '0', categoria: 'Guitarras Acústicas', imagen: '/guitarra.jpeg',
   }
+
+  it('valida el código (opcional, hasta 10 letras/números/guiones) y el stock mínimo', () => {
+    expect(validarProducto({ ...valido, codigo: 'UK-001' }, categorias)).toEqual({})
+    const errores = validarProducto({ ...valido, codigo: 'código con espacios', stockMinimo: '-1' }, categorias)
+    expect(errores.codigo).toBe('El código admite hasta 10 letras, números o guiones.')
+    expect(errores.stockMinimo).toBe('El stock mínimo debe ser un número entero mayor o igual a 0.')
+  })
 
   it('no marca errores con datos válidos', () => {
     expect(validarProducto(valido, categorias)).toEqual({})
@@ -180,5 +187,28 @@ describe('validarFiltroVentas', () => {
   it('no permite un rango invertido', () => {
     expect(validarFiltroVentas({ desde: '2026-12-01', hasta: '2026-11-01' }).hasta)
       .toBe('La fecha de término no puede ser anterior a la de inicio.')
+  })
+})
+
+describe('validarPerfil', () => {
+  const valido = {
+    nombre: 'Ana', correo: 'ana@correo.cl', telefono: '', direccion: '',
+    passwordActual: '', passwordNueva: '', passwordConfirmar: '',
+  }
+
+  it('teléfono y dirección son opcionales; sin contraseña nueva no se valida la contraseña', () => {
+    expect(validarPerfil(valido)).toEqual({})
+    expect(validarPerfil({ ...valido, telefono: '+56 9 1234 5678' })).toEqual({})
+  })
+
+  it('rechaza un teléfono no chileno', () => {
+    expect(validarPerfil({ ...valido, telefono: '1234' }).telefono).toBe('Ingresa un número chileno válido, ej: +56912345678')
+  })
+
+  it('para cambiar la contraseña pide la actual, 8 caracteres y que coincidan', () => {
+    const errores = validarPerfil({ ...valido, passwordNueva: 'corta', passwordConfirmar: 'otra' })
+    expect(errores.passwordActual).toBe('Ingresa tu contraseña actual para cambiarla.')
+    expect(errores.passwordNueva).toBe('La nueva contraseña debe tener al menos 8 caracteres.')
+    expect(errores.passwordConfirmar).toBe('Las contraseñas no coinciden.')
   })
 })

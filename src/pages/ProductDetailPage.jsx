@@ -40,7 +40,7 @@ function ProductDetailPage() {
   } else {
     contenido = (
       <section className="container text-center my-5">
-        <h2 className="mb-3">Producto no encontrado</h2>
+        <h1 className="h2 mb-3">Producto no encontrado</h1>
         <p className="mb-4">El producto que buscas no existe o ya no está disponible.</p>
         <Link to="/catalogo" className="btn btn-primary">
           Ver productos

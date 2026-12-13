@@ -8,9 +8,12 @@ function ProductSection(props) {
     }
   }
 
+  // nivel: "h1" cuando la sección es el título de la página (Ofertas); por defecto h2
+  const Titulo = props.nivel || "h2";
+
   return (
     <section id={props.id} className="mb-5">
-      <h2 className="mb-4">{props.titulo}</h2>
+      <Titulo className="h2 mb-4">{props.titulo}</Titulo>
       <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         {props.productos.map((producto) => (
           <div className="col" key={producto.nombre}>

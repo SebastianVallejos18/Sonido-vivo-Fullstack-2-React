@@ -29,7 +29,7 @@ function renderDetail(datos, onAdd) {
 describe('ProductDetail', () => {
   it('muestra el nombre del producto como título', () => {
     renderDetail(producto)
-    expect(screen.getByRole('heading', { level: 2, name: 'Guitarra Acústica Folk' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Guitarra Acústica Folk' })).toBeInTheDocument()
   })
 
   it('muestra la categoría, el precio y la descripción', () => {
@@ -96,5 +96,10 @@ describe('ProductDetail', () => {
   it('si está agotado deshabilita Agregar al carrito', () => {
     render(<MemoryRouter><ProductDetail product={{ ...producto, stock: 0 }} /></MemoryRouter>)
     expect(screen.getByRole('button', { name: 'Agotado' })).toBeDisabled()
+  })
+
+  it('muestra marca, modelo y código del catálogo', () => {
+    renderDetail({ ...producto, codigo: 'GA001', marca: 'Yamaha', modelo: 'F310' })
+    expect(screen.getByText('Yamaha · Modelo F310 · Código GA001')).toBeInTheDocument()
   })
 })

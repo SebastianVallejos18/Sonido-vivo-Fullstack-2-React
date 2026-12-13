@@ -16,7 +16,16 @@ function desdeApi(pedido) {
     codigoPago: pedido.estado_pago, // PENDIENTE, APROBADO, RECHAZADO
     pago: textoPago(pedido.estado_pago),
     total: pedido.total,
+    codigoSeguimiento: pedido.codigo_seguimiento || "",
     items: pedido.items || [],
+    // Cambios de estado (solo viene en el detalle de un pedido)
+    historial: (pedido.historial || []).map((cambio) => ({
+      estado: textoEstado(cambio.estado),
+      codigoEstado: cambio.estado,
+      fecha: cambio.creado_en,
+      usuario: cambio.usuario || "Sistema",
+      detalle: cambio.detalle || "",
+    })),
     // Solo los pedidos con retiro traen la ubicación (misma forma que usa el mapa)
     retiro: pedido.ubicacion_retiro_id
       ? {
@@ -58,9 +67,20 @@ export async function obtenerPedido(id) {
   return desdeApi(respuesta.data);
 }
 
-// UPDATE: solo vendedor/admin; el estado solo avanza
-export async function cambiarEstado(id, codigoEstado) {
-  const respuesta = await api.patch("/pedidos/" + id + "/estado", { estado: codigoEstado });
+// Historial de pedidos de un usuario (solo ADMIN)
+export async function obtenerPedidosDeUsuario(usuarioId) {
+  const respuesta = await api.get("/pedidos", { params: { usuario_id: usuarioId } });
+  return respuesta.data.map(desdeApi);
+}
+
+// UPDATE: solo vendedor/admin; el estado solo avanza.
+// Al despachar se puede enviar el código de seguimiento del envío.
+export async function cambiarEstado(id, codigoEstado, codigoSeguimiento) {
+  const cuerpo = { estado: codigoEstado };
+  if (codigoSeguimiento && codigoSeguimiento.trim()) {
+    cuerpo.codigo_seguimiento = codigoSeguimiento.trim();
+  }
+  const respuesta = await api.patch("/pedidos/" + id + "/estado", cuerpo);
   return desdeApi(respuesta.data);
 }
 
@@ -72,6 +92,18 @@ export async function obtenerResumenVentas(filtros) {
   return respuesta.data;
 }
 
+// Pedidos por estado de entrega y de pago en el período (solo ADMIN)
+export async function obtenerResumenEstados(filtros) {
+  const respuesta = await api.get("/pedidos/estados", {
+    params: { desde: filtros.desde, hasta: filtros.hasta },
+  });
+  const datos = respuesta.data;
+  return {
+    ...datos,
+    por_estado: datos.por_estado.map((fila) => ({ ...fila, texto: textoEstado(fila.estado) })),
+    por_pago: datos.por_pago.map((fila) => ({ ...fila, texto: textoPago(fila.estado) })),
+  };
+}
 
 // ---------- Pago con Mercado Pago ----------
 // Pide al backend el cobro del pedido y devuelve el link de pago de Mercado Pago

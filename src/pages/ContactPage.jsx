@@ -24,7 +24,7 @@ function ContactPage() {
       content={
         <>
           <div className="container my-4">
-            <h2 className="mb-1">Dónde encontrarnos</h2>
+            <h1 className="h2 mb-1">Dónde encontrarnos</h1>
             <p className="text-muted mb-4">
               Visítanos en la tienda o retira tu pedido en uno de nuestros puntos de retiro.
             </p>

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { formatearPrecio } from "../../utils/precios";
-import { siguienteEstado, textoEstado } from "../../utils/pedidos";
+import { siguienteEstado } from "../../utils/pedidos";
+import AvanzarEstado from "../molecules/AvanzarEstado";
 
 const COLOR_ESTADO = {
   EN_PREPARACION: "bg-warning text-dark",
@@ -63,14 +64,7 @@ function OrderTable(props) {
                     Ver detalle
                   </Link>
                   {props.onAvanzar && siguiente ? (
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-primary"
-                      aria-label={"Marcar pedido " + pedido.id + " como " + textoEstado(siguiente)}
-                      onClick={() => props.onAvanzar(pedido, siguiente)}
-                    >
-                      Marcar {textoEstado(siguiente)}
-                    </button>
+                    <AvanzarEstado pedido={pedido} siguiente={siguiente} onAvanzar={props.onAvanzar} />
                   ) : null}
                 </td>
               </tr>

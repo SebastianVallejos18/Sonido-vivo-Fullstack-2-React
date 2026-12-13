@@ -38,7 +38,7 @@ describe('CartList', () => {
   describe('con productos', () => {
     it('muestra el título del carrito', () => {
       renderCart({ items })
-      expect(screen.getByRole('heading', { level: 2, name: 'Mi carrito' })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { level: 1, name: 'Mi carrito' })).toBeInTheDocument()
     })
 
     it('muestra una tarjeta por cada producto', () => {

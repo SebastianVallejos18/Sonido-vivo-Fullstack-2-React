@@ -36,7 +36,7 @@ function PagoResultadoPage() {
     const resultado = RESULTADO[pedido.codigoPago];
     contenido = (
       <div className={"alert " + resultado.clase} role="status">
-        <h2 className="h4">{resultado.titulo}</h2>
+        <h1 className="h4">{resultado.titulo}</h1>
         <p className="mb-1">Pedido #{pedido.id} · {formatearPrecio(pedido.total)}</p>
         <p className="mb-0">{resultado.texto}</p>
       </div>
@@ -48,6 +48,11 @@ function PagoResultadoPage() {
       content={
         <div className="container my-4">
           {contenido}
+          {pedido && pedido.codigoPago === "APROBADO" ? (
+            <Link to={"/pedidos/" + pedido.id + "/comprobante"} className="btn btn-success mt-2 me-2">
+              Ver comprobante
+            </Link>
+          ) : null}
           <Link to="/mis-pedidos" className="btn btn-primary mt-2">Ver mis pedidos</Link>
         </div>
       }

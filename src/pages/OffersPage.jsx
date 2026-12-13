@@ -29,7 +29,7 @@ function OffersPage() {
     contenido = <div className="alert alert-info">Por ahora no hay productos en oferta.</div>;
   } else {
     contenido = (
-      <ProductSection id="ofertas" titulo="Ofertas" productos={ofertas} onAdd={agregarProducto} />
+      <ProductSection id="ofertas" nivel="h1" titulo="Ofertas" productos={ofertas} onAdd={agregarProducto} />
     );
   }
 

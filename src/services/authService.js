@@ -28,6 +28,45 @@ export async function iniciarSesion({ correo, password }) {
   return respuesta.data;
 }
 
+// ---------- Perfil del usuario de la sesión ----------
+// DTO de salida: la API usa "email", los formularios "correo"
+function perfilDesdeApi(perfil) {
+  return {
+    nombre: perfil.nombre,
+    correo: perfil.email,
+    rol: perfil.rol,
+    telefono: perfil.telefono || "",
+    direccion: perfil.direccion || "",
+  };
+}
+
+export async function obtenerPerfil() {
+  const respuesta = await api.get("/auth/perfil");
+  return perfilDesdeApi(respuesta.data);
+}
+
+// Guarda el perfil y actualiza el nombre y correo de la sesión (el Header muestra el nombre)
+export async function actualizarPerfil(datos) {
+  const cuerpo = {
+    nombre: datos.nombre.trim(),
+    email: datos.correo.trim().toLowerCase(),
+    telefono: datos.telefono.trim().replaceAll(" ", ""),
+    direccion: datos.direccion.trim(),
+  };
+  if (datos.passwordNueva) {
+    cuerpo.password_actual = datos.passwordActual;
+    cuerpo.password_nueva = datos.passwordNueva;
+  }
+  const respuesta = await api.put("/auth/perfil", cuerpo);
+  const sesion = obtenerSesion();
+  if (sesion) {
+    sesion.usuario = { ...sesion.usuario, nombre: respuesta.data.nombre, email: respuesta.data.email };
+    localStorage.setItem(CLAVE_SESION, JSON.stringify(sesion));
+    avisarCambioSesion();
+  }
+  return perfilDesdeApi(respuesta.data);
+}
+
 // Devuelve la sesión solo si existe y su token sigue vigente.
 export function obtenerSesion() {
   try {

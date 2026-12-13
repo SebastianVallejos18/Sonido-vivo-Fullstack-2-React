@@ -29,7 +29,7 @@ describe('ProductDetailPage', () => {
   it('muestra el producto que corresponde al slug de la dirección', async () => {
     await renderDetailPage('/producto/guitarra-acustica-dreadnought')
 
-    expect(screen.getByRole('heading', { level: 2, name: 'Guitarra Acústica Dreadnought' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Guitarra Acústica Dreadnought' })).toBeInTheDocument()
     expect(screen.getByText('$189.990')).toBeInTheDocument()
     expect(screen.queryByText(/%/)).not.toBeInTheDocument()
   })

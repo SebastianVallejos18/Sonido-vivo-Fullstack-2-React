@@ -28,15 +28,16 @@ describe("Header según la sesión", () => {
     expect(screen.queryByText("Admin")).not.toBeInTheDocument();
   });  
 
-  it("al ADMIN le muestra el menú Administración con Usuarios, Ubicaciones y Resumen de ventas", async () => {
+  it("al ADMIN le muestra el menú Administración con Panel, Usuarios, Ubicaciones y Reportes", async () => {
     guardarSesion("ADMIN", "Dueño Tienda");
     renderHeader();
 
     await userEvent.click(screen.getByRole("button", { name: "Administración" }));
 
+    expect(screen.getByRole("link", { name: "Panel" })).toHaveAttribute("href", "/admin/panel");
     expect(screen.getByRole("link", { name: "Usuarios" })).toHaveAttribute("href", "/admin");
     expect(screen.getByRole("link", { name: "Ubicaciones" })).toHaveAttribute("href", "/gestion/ubicaciones");
-    expect(screen.getByRole("link", { name: "Resumen de ventas" })).toHaveAttribute("href", "/reportes/ventas");
+    expect(screen.getByRole("link", { name: "Reportes" })).toHaveAttribute("href", "/reportes/ventas");
   });
 
   it("saluda con el primer nombre junto al título", () => {
@@ -49,6 +50,28 @@ describe("Header según la sesión", () => {
     guardarSesion(rol);
     renderHeader();
     expect(screen.queryByRole("button", { name: "Administración" })).not.toBeInTheDocument();
+  });
+
+  it.each(["VENDEDOR", "ADMIN"])("el %s tiene el menú Gestión con Inventario, Stock crítico, Categorías y Pedidos", async (rol) => {
+    guardarSesion(rol);
+    renderHeader();
+    await userEvent.click(screen.getByRole("button", { name: "Gestión" }));
+    expect(screen.getByRole("link", { name: "Inventario" })).toHaveAttribute("href", "/gestion/productos");
+    expect(screen.getByRole("link", { name: "Stock crítico" })).toHaveAttribute("href", "/gestion/stock-critico");
+    expect(screen.getByRole("link", { name: "Categorías" })).toHaveAttribute("href", "/gestion/categorias");
+    expect(screen.getByRole("link", { name: "Pedidos" })).toHaveAttribute("href", "/vendedor/pedidos");
+  });
+
+  it("no muestra Gestión a un CLIENTE", () => {
+    guardarSesion("CLIENTE");
+    renderHeader();
+    expect(screen.queryByRole("button", { name: "Gestión" })).not.toBeInTheDocument();
+  });
+
+  it.each(["CLIENTE", "VENDEDOR", "ADMIN"])("con sesión, el %s tiene el enlace Mi perfil", (rol) => {
+    guardarSesion(rol);
+    renderHeader();
+    expect(screen.getByRole("link", { name: "Mi perfil" })).toHaveAttribute("href", "/perfil");
   });
 
   it("cerrar sesión vuelve a mostrar Iniciar sesión", async () => {

@@ -47,7 +47,7 @@ function Header() {
   }
 
   return (
-    <Navbar expand="xl" bg="dark" variant="dark">
+    <Navbar expand="xl" bg="dark" variant="dark" className="d-print-none">
       <Container>
         <div className="d-flex align-items-center">
           {tieneRol(sesion, "ADMIN", "VENDEDOR") ? <RolBadge rol={sesion.usuario.rol} elevado={true} /> : null}
@@ -98,32 +98,47 @@ function Header() {
               Mis pedidos
             </Nav.Link>
           ) : null}
-           {tieneRol(sesion, "ADMIN", "VENDEDOR") ? (
-              <Nav.Link as={NavLink} to="/gestion/productos">
-                Inventario
-              </Nav.Link>
-            ) : null}
-
 
           {tieneRol(sesion, "ADMIN", "VENDEDOR") ? (
-            <Nav.Link as={NavLink} to="/vendedor/pedidos">
-              Pedidos
-            </Nav.Link>
+            <NavDropdown title="Gestión" id="menu-gestion" menuVariant="dark">
+              <NavDropdown.Item as={NavLink} to="/gestion/productos">
+                Inventario
+              </NavDropdown.Item>
+              <NavDropdown.Item as={NavLink} to="/gestion/stock-critico">
+                Stock crítico
+              </NavDropdown.Item>
+              <NavDropdown.Item as={NavLink} to="/gestion/categorias">
+                Categorías
+              </NavDropdown.Item>
+              <NavDropdown.Item as={NavLink} to="/vendedor/pedidos">
+                Pedidos
+              </NavDropdown.Item>
+            </NavDropdown>
           ) : null}
 
             {tieneRol(sesion, "ADMIN") ? (
               <NavDropdown title="Administración" id="menu-administracion" menuVariant="dark">
-                <NavDropdown.Item as={NavLink} to="/admin">
+                <NavDropdown.Item as={NavLink} to="/admin/panel">
+                  Panel
+                </NavDropdown.Item>
+                <NavDropdown.Item as={NavLink} to="/admin" end>
                   Usuarios
                 </NavDropdown.Item>
                 <NavDropdown.Item as={NavLink} to="/gestion/ubicaciones">
                   Ubicaciones
                 </NavDropdown.Item>
                 <NavDropdown.Item as={NavLink} to="/reportes/ventas">
-                  Resumen de ventas
+                  Reportes
                 </NavDropdown.Item>
               </NavDropdown>
             ) : null}
+
+            {sesion ? (
+              <Nav.Link as={NavLink} to="/perfil" className="text-nowrap">
+                Mi perfil
+              </Nav.Link>
+            ) : null}
+
             {sesion ? (
               <Nav.Link as="button" type="button" className="text-nowrap" onClick={handleCerrarSesion}>
                 Cerrar sesión

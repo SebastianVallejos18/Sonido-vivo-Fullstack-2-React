@@ -30,7 +30,7 @@ function MyOrdersPage() {
     <HomePageTemplate
       content={
         <div className="container my-4">
-          <h2 className="mb-4">Mis pedidos</h2>
+          <h1 className="h2 mb-4">Mis pedidos</h1>
           {contenido}
         </div>
       }

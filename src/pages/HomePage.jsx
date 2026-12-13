@@ -7,6 +7,7 @@ function HomePage() {
     <HomePageTemplate
       content={
         <div className="container">
+          <h1 className="visually-hidden">Sonido Vivo, tienda de instrumentos musicales</h1>
           <section className="mb-5">
             <h2 className="mb-4">Productos destacados</h2>
             <div className="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">

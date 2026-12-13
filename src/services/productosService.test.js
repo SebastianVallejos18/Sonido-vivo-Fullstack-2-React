@@ -6,18 +6,21 @@ import {
   crearProducto,
   actualizarProducto,
   desactivarProducto,
+  obtenerStockCritico,
 } from './productosService'
 
 vi.mock('./api', () => ({ api: { get: vi.fn(), post: vi.fn(), put: vi.fn(), delete: vi.fn() } }))
 
 const productoApi = {
-  id: 1, nombre: 'Guitarra Folk', descripcion: 'd', imagen: '/g.jpeg', precio: 129990, stock: 10,
-  descuento: 20, activo: true, categoria_id: 1, categoria_slug: 'guitarras', categoria: 'Guitarras',
+  id: 1, codigo: 'GA001', nombre: 'Guitarra Folk', marca: 'Yamaha', modelo: 'F310', descripcion: 'd',
+  imagen: '/g.jpeg', precio: 129990, stock: 10, stock_minimo: 3, descuento: 20,
+  activo: true, categoria_id: 1, categoria_slug: 'guitarras', categoria: 'Guitarras',
 }
+
 const categorias = [{ id: 1, slug: 'guitarras', titulo: 'Guitarras' }, { id: 2, slug: 'bajos', titulo: 'Bajos' }]
 const formulario = {
-  nombre: ' Ukelele ', descripcion: ' Caoba ', precio: '49990', stock: '5',
-  descuento: '0', categoria: 'Bajos', imagen: '/bajo.jpeg',
+  codigo: ' UK001 ', nombre: ' Ukelele ', marca: ' Kala ', modelo: '', descripcion: ' Caoba ', precio: '49990', stock: '5',
+  stockMinimo: '2', descuento: '0', categoria: 'Bajos', imagen: '/bajo.jpeg',
 }
 
 describe('productosService', () => {
@@ -41,8 +44,8 @@ describe('productosService', () => {
     const productos = await obtenerProductos()
 
     expect(productos[0]).toEqual({
-      id: 1, nombre: 'Guitarra Folk', descripcion: 'd', precio: 129990, stock: 10,
-      imagen: '/g.jpeg', descuento: 20, categoria: 'Guitarras',
+      id: 1, codigo: 'GA001', nombre: 'Guitarra Folk', marca: 'Yamaha', modelo: 'F310', descripcion: 'd',
+      precio: 129990, stock: 10, stockMinimo: 3, imagen: '/g.jpeg', descuento: 20, categoria: 'Guitarras',
     })
   })
 
@@ -59,8 +62,8 @@ describe('productosService', () => {
     await crearProducto(formulario, categorias)
 
     expect(api.post).toHaveBeenCalledWith('/productos', {
-      nombre: 'Ukelele', descripcion: 'Caoba', precio: 49990, stock: 5,
-      descuento: 0, imagen: '/bajo.jpeg', categoria_id: 2,
+      codigo: 'UK001', nombre: 'Ukelele', marca: 'Kala', modelo: '', descripcion: 'Caoba', precio: 49990, stock: 5,
+      stock_minimo: 2, descuento: 0, imagen: '/bajo.jpeg', categoria_id: 2,
     })
   })
 
@@ -72,6 +75,15 @@ describe('productosService', () => {
     expect(api.put.mock.calls[0][0]).toBe('/productos/1')
     expect(api.put.mock.calls[0][1].stock).toBe(20)
     expect(producto.stock).toBe(20)
+  })
+
+  it('obtenerStockCritico pide GET /productos/criticos', async () => {
+    api.get.mockResolvedValue({ data: [{ ...productoApi, stock: 2 }] })
+
+    const criticos = await obtenerStockCritico()
+
+    expect(api.get).toHaveBeenCalledWith('/productos/criticos')
+    expect(criticos[0]).toMatchObject({ codigo: 'GA001', stock: 2, stockMinimo: 3 })
   })
 
   it('desactivarProducto hace DELETE /productos/:id', async () => {

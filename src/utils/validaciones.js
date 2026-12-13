@@ -30,6 +30,42 @@ export function validarPedido(datos) {
   return errores;
 }
 
+// Perfil propio: teléfono y dirección son opcionales; la contraseña solo si se quiere cambiar
+export function validarPerfil(datos) {
+  const errores = {};
+
+  if (datos.nombre.trim().length < 2) {
+    errores.nombre = "El nombre debe tener al menos 2 caracteres.";
+  }
+
+  if (!patronCorreo.test(datos.correo.trim())) {
+    errores.correo = "Ingresa un correo válido, ej: nombre@dominio.com";
+  }
+
+  const telefonoLimpio = datos.telefono.trim().replaceAll(" ", "");
+  if (telefonoLimpio && !patronTelefono.test(telefonoLimpio)) {
+    errores.telefono = "Ingresa un número chileno válido, ej: +56912345678";
+  }
+
+  if (datos.direccion.trim().length > 200) {
+    errores.direccion = "La dirección admite hasta 200 caracteres.";
+  }
+
+  if (datos.passwordNueva) {
+    if (!datos.passwordActual) {
+      errores.passwordActual = "Ingresa tu contraseña actual para cambiarla.";
+    }
+    if (datos.passwordNueva.length < 8) {
+      errores.passwordNueva = "La nueva contraseña debe tener al menos 8 caracteres.";
+    }
+    if (datos.passwordNueva !== datos.passwordConfirmar) {
+      errores.passwordConfirmar = "Las contraseñas no coinciden.";
+    }
+  }
+
+  return errores;
+}
+
 export function validarUsuario(datos) {
   const errores = {};
 
@@ -67,6 +103,15 @@ export function validarProducto(datos, categorias) {
 
   if (!/^\d+$/.test(String(datos.stock))) {
     errores.stock = "El stock debe ser un número entero mayor o igual a 0.";
+  }
+
+  if (!/^\d+$/.test(String(datos.stockMinimo))) {
+    errores.stockMinimo = "El stock mínimo debe ser un número entero mayor o igual a 0.";
+  }
+
+  // El código es opcional; si viene, máximo 10 letras, números o guiones (ej: GA001)
+  if (datos.codigo.trim() && !/^[A-Za-z0-9-]{1,10}$/.test(datos.codigo.trim())) {
+    errores.codigo = "El código admite hasta 10 letras, números o guiones.";
   }
 
   const descuento = String(datos.descuento);

@@ -31,7 +31,7 @@ describe('OffersPage', () => {
   it('muestra el título y solo los productos con descuento', async () => {
     await renderOffers()
 
-    expect(screen.getByRole('heading', { level: 2, name: 'Ofertas' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Ofertas' })).toBeInTheDocument()
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(6)
     expect(screen.getByRole('heading', { level: 3, name: 'Guitarra Eléctrica Stratocaster' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { level: 3, name: 'Guitarra Acústica Dreadnought' })).not.toBeInTheDocument()

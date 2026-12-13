@@ -7,7 +7,7 @@ import { calcularTotal } from "../utils/precios";
 import OrderForm from "../components/organisms/OrderForm";
 import OrderSuccess from "../components/molecules/OrderSuccess";
 import OrderSummary from "../components/molecules/OrderSummary";
-import { obtenerSesion, obtenerMensajeError } from "../services/authService";
+import { obtenerSesion, obtenerMensajeError, obtenerPerfil } from "../services/authService";
 import { obtenerUbicaciones } from "../services/ubicacionesService";
 
 function CheckoutPage() {
@@ -16,6 +16,14 @@ function CheckoutPage() {
   const [error, setError] = useState("");
   const [ubicaciones, setUbicaciones] = useState([]);
   const sesion = obtenerSesion();
+
+  // Teléfono y dirección guardados en el perfil, para no escribirlos en cada compra
+  const [perfil, setPerfil] = useState(null);
+  useEffect(() => {
+    obtenerPerfil()
+      .then((datos) => setPerfil(datos))
+      .catch(() => setPerfil(null));
+  }, []);
 
   // Tienda y puntos de retiro para la opción "Retiro en tienda".
   // Si fallan, igual se puede comprar con despacho.
@@ -59,7 +67,7 @@ function CheckoutPage() {
   } else if (items.length === 0) {
     contenido = (
       <section className="container text-center my-5">
-        <h2 className="mb-3">No hay productos para confirmar</h2>
+        <h1 className="h2 mb-3">No hay productos para confirmar</h1>
         <p className="mb-4">
           Agrega productos a tu carrito antes de confirmar un pedido.
         </p>
@@ -71,7 +79,7 @@ function CheckoutPage() {
   } else {
     contenido = (
       <div className="container my-4">
-        <h2 className="mb-4">Confirmar pedido</h2>
+        <h1 className="h2 mb-4">Confirmar pedido</h1>
         {error ? (
           <div className="alert alert-danger" role="alert">{error}</div>
         ) : null}
@@ -82,6 +90,8 @@ function CheckoutPage() {
               ubicaciones={ubicaciones}
               nombre={sesion ? sesion.usuario.nombre : ""}
               correo={sesion ? sesion.usuario.email : ""}
+              telefono={perfil ? perfil.telefono : ""}
+              direccion={perfil ? perfil.direccion : ""}
             />
           </div>
           <div className="col-12 col-lg-5">

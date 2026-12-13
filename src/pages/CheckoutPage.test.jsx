@@ -5,10 +5,14 @@ import CheckoutPage from './CheckoutPage'
 import { agregarProducto, obtenerCarrito } from '../services/carritoService'
 import { crearPedido, crearPago, irAlPago } from '../services/pedidosService'
 import { obtenerUbicaciones } from '../services/ubicacionesService'
+import { obtenerPerfil } from '../services/authService'
 
 // El pedido se crea en la API: aquí se reemplaza por una función falsa
 vi.mock('../services/pedidosService', () => ({ crearPedido: vi.fn(), crearPago: vi.fn(), irAlPago: vi.fn() }))
 vi.mock('../services/ubicacionesService', () => ({ obtenerUbicaciones: vi.fn() }))
+
+// Del authService solo se reemplaza el perfil; la sesión sigue siendo la real (localStorage)
+vi.mock('../services/authService', async (original) => ({ ...(await original()), obtenerPerfil: vi.fn() }))
 
 const ubicaciones = [
   { id: 1, tipo: 'TIENDA', nombre: 'Sonido Vivo - Tienda', direccion: 'Av. Valparaíso 650', horario: 'Lun a Sáb', latitud: -33.0245, longitud: -71.555 },
@@ -44,6 +48,16 @@ describe('CheckoutPage', () => {
     vi.clearAllMocks()
     guardarSesionCliente()
     obtenerUbicaciones.mockResolvedValue(ubicaciones)
+    obtenerPerfil.mockResolvedValue({ nombre: 'Juan Pérez', correo: 'juan@correo.com', rol: 'CLIENTE', telefono: '', direccion: '' })
+  })
+
+  it('rellena el teléfono y la dirección guardados en el perfil', async () => {
+    obtenerPerfil.mockResolvedValue({ nombre: 'Juan Pérez', correo: 'juan@correo.com', rol: 'CLIENTE', telefono: '+56912345678', direccion: 'Av. Libertad 123' })
+    agregarProducto(guitarra)
+    renderPage()
+
+    expect(await screen.findByDisplayValue('+56912345678')).toBeInTheDocument()
+    expect(screen.getByLabelText('Dirección de despacho')).toHaveValue('Av. Libertad 123')
   })
 
    it('avisa que no hay productos si el carrito está vacío', () => {

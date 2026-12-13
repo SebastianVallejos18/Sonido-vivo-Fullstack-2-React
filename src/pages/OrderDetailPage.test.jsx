@@ -137,4 +137,28 @@ function guardarSesion(rol) {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Permiso insuficiente')
   })
+
+  it('muestra el código de seguimiento y el historial de estados', async () => {
+    guardarSesion('CLIENTE')
+    obtenerPedido.mockResolvedValue({
+      ...pendiente, codigoPago: 'APROBADO', pago: 'Pagado', estado: 'Despachado', codigoSeguimiento: 'CX-12345678',
+      historial: [
+        { estado: 'En preparación', fecha: '2026-11-27T12:00:00Z', usuario: 'Ana', detalle: 'Pedido creado' },
+        { estado: 'Despachado', fecha: '2026-11-28T12:00:00Z', usuario: 'Vendedor', detalle: 'Código de seguimiento: CX-12345678' },
+      ],
+    })
+    renderPage('/pedidos/9')
+
+    expect(await screen.findByText('CX-12345678')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Historial del pedido' })).toBeInTheDocument()
+    expect(screen.getAllByRole('listitem').some((li) => li.textContent.includes('Vendedor'))).toBe(true)
+  })
+
+  it('tiene el enlace al comprobante del pedido', async () => {
+    guardarSesion('CLIENTE')
+    obtenerPedido.mockResolvedValue(pendiente)
+    renderPage('/pedidos/9')
+
+    expect(await screen.findByRole('link', { name: 'Ver comprobante' })).toHaveAttribute('href', '/pedidos/9/comprobante')
+  })
 })
