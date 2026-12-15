@@ -5,8 +5,8 @@ Aplicación web (SPA) de la tienda **Sonido Vivo** en **React + Vite**, conectad
 - **Backend:** [backend-fullstack-2](https://github.com/SebastianVallejos18/backend-fullstack-2)
 - **Aplicación desplegada:** http://32.195.40.10:5173
 - **Documentación de la API (Swagger):** http://32.195.40.10:5173/api-docs
-- **Carpeta de Drive (documentos del EFT):** https://drive.google.com/drive/folders/1UhBwF-PorXAmK7vDMDS7_EXlZJyVqU1M?usp=sharing
-- **[Video de presentación EFT](PEGAR_AQUI_EL_ENLACE_DEL_VIDEO)** · 00:00 Sebastián Vallejos · 10:00 Enzo Arriati
+- **Carpeta de Drive (documentos del EFT):** https://drive.google.com/drive/folders/1zwGS2k7T3234RxsHnUN1RWQV-BK2ooe2?usp=drive_link
+- **[Video de presentación EFT](https://drive.google.com/file/d/1n9kq9gOKJTi7bRCvpXBRMPRTbblLdLmB/view?usp=drive_link)** · Sebastián Vallejos
 
 Desarrollo Full Stack II (DSY1104) · Sección 003D · Equipo 6 · Caso B
  
@@ -107,5 +107,5 @@ La configuración está en el bloque `test` de `vite.config.js` y en `src/setupT
 El front corre en la misma instancia **EC2** que la API, con **Elastic IP**. La base de datos está en **Amazon RDS** (ver el README del backend).
  
 ## Material complementario
-Carpeta de Drive con los documentos del EFT (ERS versión 4, manual de usuario, informe de cobertura de pruebas, modelo entidad-relación y video de presentación). La documentación de la API es Swagger (enlace arriba):
-https://drive.google.com/drive/folders/1UhBwF-PorXAmK7vDMDS7_EXlZJyVqU1M?usp=sharing
+Carpeta principal de Drive del semestre, con una subcarpeta por evaluación (Parciales 1, 2 y 3, y EFT). La documentación de la API es Swagger (enlace arriba):
+https://drive.google.com/drive/folders/1UhBwF-PorXAmK7vDMDS7_EXlZJyVqU1M?usp=drive_link
